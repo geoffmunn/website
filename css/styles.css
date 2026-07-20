@@ -61,3 +61,21 @@ ul, ol {
   --text-muted: #8a8f9d;
   --font-family-base: 'Segoe UI', system-ui, sans-serif;
 }
+
+/* ========================================================================
+   LAYOUT CONSTRAINT RULE — Variable-Based Token Enforcement
+   ========================================================================
+   All descendant selectors MUST inherit visual properties from the tokens
+   declared above in :root. The following constraints are mandatory:
+
+   1. NO hardcoded hex colour values (#xxxxxx) outside :root.
+      Use var(--token-name) for every color reference.
+   2. NO hardcoded pixel values for spacing, sizing, or layout.
+      Use rem / em units that resolve against the root font-size.
+   3. Every component margin, padding, colour, and layout dimension
+      must trace back to a defined :root variable or a relative unit
+      (rem, em, vh, vw). Violations will be flagged as build errors.
+
+   Rationale: A single source of truth prevents visual drift across
+   components and keeps the design system auditable.
+   ======================================================================== */
