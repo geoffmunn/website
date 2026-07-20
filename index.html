@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aetheria Space Excursions</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cta-button-style.css">
   <link rel="stylesheet" href="style-nav.css">
 </head>
 <body>
@@ -29,15 +30,33 @@
     </div>
   </nav>
 
-  <header>
-    <div style="position:relative;z-index:1;">
-    <main>
-      <h1>Aetheria Space Excursions</h1>
-      <p>Luxury space tourism — coming soon.</p>
-    </main>
+  <!-- Hero Section -->
+  <header id="hero" aria-label="Hero">
+    <div class="hero__content">
+      <h1 class="hero__title">Aetheria Space Excursions</h1>
+      <p class="hero__subtitle">Luxury space tourism — coming soon.</p>
+      <a href="destinations.html" class="cta-button" id="cta-explore">Explore Voyages</a>
     </div>
   </header>
   <script src="hero-bg-animation.min.js"></script>
+
+  <!-- CTA Button: smooth scroll or redirect -->
+  <script>
+    (function () {
+      var cta = document.getElementById('cta-explore');
+      if (!cta) return;
+      cta.addEventListener('click', function (e) {
+        var href = this.getAttribute('href');
+        if (!href) return; // no href → do nothing
+        var target = document.querySelector(href.startsWith('#') ? href : '#' + href.split('#')[1]);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+        // If no anchor target found, let the default navigation happen (redirect).
+      });
+    })();
+  </script>
 
   <footer>
     <!-- Footer content goes here -->
