@@ -1,0 +1,124 @@
+<!-- ========================================================================
+     AETHERIA — Mobile Navigation Drawer Component
+     Responsive hamburger menu with slide-out drawer overlay (< 768px)
+     ======================================================================== -->
+
+<style>
+  /* ── Hamburger Button ──────────────────────────────────────────── */
+
+  .navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    z-index: 1001;
+  }
+
+  .navbar__hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text, #f5f6fa);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* Animate hamburger → X when open */
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ── Drawer Overlay (backdrop) ─────────────────────────────────── */
+
+  .navbar__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .navbar__overlay.visible {
+    opacity: 1;
+  }
+
+  /* ── Responsive: < 768px ──────────────────────────────────────── */
+
+  @media (max-width: 767px) {
+    .navbar__hamburger {
+      display: flex;
+    }
+
+    .navbar__links {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(280px, 75vw);
+      height: 100vh;
+      flex-direction: column;
+      gap: 0;
+      padding: calc(env(safe-area-inset-top, 0px) + 4rem) var(--space-6, 1.5rem) var(--space-8, 2rem);
+      background: color-mix(in srgb, var(--space-black, #0b0c10) 95%, var(--starlight, #f5f7fa));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-left: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+
+      /* Slide-out panel — hidden by default */
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .navbar__links.open {
+      transform: translateX(0);
+    }
+
+    .navbar__link {
+      padding: var(--space-4, 1rem) 0;
+      font-size: var(--font-size-base, 1rem);
+      border-bottom: 1px solid var(--border-width, 1px);
+      border-image: linear-gradient(to right, var(--glass-border, rgba(255, 255, 255, 0.08)), transparent) 1;
+    }
+
+    .navbar__link:last-child {
+      border-bottom: none;
+    }
+  }
+</style>
+
+<!-- Drawer Overlay Backdrop -->
+<div class="navbar__overlay" aria-hidden="true"></div>
+
+<!-- Hamburger Trigger Button -->
+<button
+  class="navbar__hamburger"
+  aria-label="Toggle navigation menu"
+  aria-expanded="false"
+  aria-controls="nav-links"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<!-- Navigation Links (drawer panel) -->
+<ul id="nav-links" class="navbar__links" role="menubar">
+  <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Home</a></li>
+  <li role="none"><a href="destinations.html" class="navbar__link" role="menuitem">Destinations</a></li>
+  <li role="none"><a href="vessels.html" class="navbar__link" role="menuitem">Vessels</a></li>
+  <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+  <li role="none"><a href="contact.html" class="navbar__link" role="menuitem">Contact</a></li>
+</ul>
