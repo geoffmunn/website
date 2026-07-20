@@ -5,13 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aetheria Space Excursions</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="style-nav.css">
 </head>
 <body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__brand">Aetheria</a>
+
+      <button class="navbar__hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link">Home</a></li>
+        <li><a href="destinations.html" class="navbar__link">Destinations</a></li>
+        <li><a href="vessels.html" class="navbar__link">Vessels</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <header>
-    <nav aria-label="Main navigation">
-      <!-- Navigation links go here -->
-    </nav>
-  </header>
 
   <main>
     <h1>Aetheria Space Excursions</h1>
@@ -21,5 +39,6 @@
   <footer>
     <!-- Footer content goes here -->
   </footer>
+  <script src="navbar.js"></script>
 </body>
 </html>
