@@ -348,6 +348,157 @@ document.addEventListener('DOMContentLoaded', function () {
     renderDestinations();
   }
 
+  /* ---------- Booking Wizard: Real-Time Validation UI ---------- */
+
+  /**
+   * updateValidationUI — Set custom validity messages inline next to each
+   * field label WITHOUT calling reportValidity() (no submit prevention).
+   * Called on every input/change event so feedback appears instantly.
+   */
+  function updateValidationUI() {
+    // --- Space Passport: ^[A-Z]{2}-\d{6}$ ---
+    var passport = document.getElementById('passport') || document.querySelector('[name="passport"]');
+    if (passport) {
+      var pv = passport.value.trim();
+      var pErr = '';
+      if (!pv) {
+        pErr = 'Passport number is required.';
+      } else if (!/^[A-Z]{2}-\d{6}$/.test(pv)) {
+        pErr = 'Invalid format. Expected two uppercase letters, a dash, then six digits (e.g. UX-123456).';
+      }
+      passport.setCustomValidity(pErr);
+      showInlineError(passport, pErr);
+    }
+
+    // --- Email ---
+    var email = document.getElementById('email') || document.querySelector('[name="email"]');
+    if (email) {
+      var ev = email.value.trim();
+      var eErr = '';
+      if (!ev) {
+        eErr = 'Email address is required.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)) {
+        eErr = 'Please enter a valid email address.';
+      }
+      email.setCustomValidity(eErr);
+      showInlineError(email, eErr);
+    }
+
+    // --- First Name ---
+    var firstName = document.getElementById('firstName') || document.querySelector('[name="firstName"]');
+    if (firstName) {
+      var fnv = firstName.value.trim();
+      var fnErr = '';
+      if (!fnv) {
+        fnErr = 'First name is required.';
+      } else if (fnv.length < 2) {
+        fnErr = 'Must be at least 2 characters.';
+      }
+      firstName.setCustomValidity(fnErr);
+      showInlineError(firstName, fnErr);
+    }
+
+    // --- Last Name ---
+    var lastName = document.getElementById('lastName') || document.querySelector('[name="lastName"]');
+    if (lastName) {
+      var lnv = lastName.value.trim();
+      var lnErr = '';
+      if (!lnv) {
+        lnErr = 'Last name is required.';
+      } else if (lnv.length < 2) {
+        lnErr = 'Must be at least 2 characters.';
+      }
+      lastName.setCustomValidity(lnErr);
+      showInlineError(lastName, lnErr);
+    }
+
+    // --- Cabin Class (radio group) ---
+    var cabinRadios = document.querySelectorAll('input[name="cabinClass"]');
+    if (cabinRadios.length) {
+      var checked = false;
+      cabinRadios.forEach(function (r) { if (r.checked) checked = true; });
+      var cErr = checked ? '' : 'Please select a cabin class.';
+      cabinRadios.forEach(function (r) { r.setCustomValidity(cErr); });
+      // Show inline error next to the first radio's label / fieldset legend
+      showInlineError(cabinRadios[0], cErr);
+    }
+
+    // --- Passenger Count ---
+    var paxCount = document.getElementById('passengerCount') || document.querySelector('[name="passengerCount"]');
+    if (paxCount) {
+      var pcVal = parseInt(paxCount.value, 10);
+      var pcErr = '';
+      if (isNaN(pcVal) || pcVal < 1) {
+        pcErr = 'At least one passenger is required.';
+      } else if (pcVal > 50) {
+        pcErr = 'Maximum 50 passengers per booking.';
+      }
+      paxCount.setCustomValidity(pcErr);
+      showInlineError(paxCount, pcErr);
+    }
+  }
+
+  /**
+   * showInlineError — Insert or update a <span class="field-error"> element
+   * immediately after the input's associated <label>. If no label exists,
+   * appends after the input itself. An empty message removes the span.
+   */
+  function showInlineError(input, message) {
+    // Remove any existing inline error for this input
+    var existing = input.parentElement.querySelector('.field-error[data-for="' + (input.id || input.name) + '"]');
+    if (existing) existing.remove();
+
+    if (!message) return; // valid — nothing to show
+
+    var errSpan = document.createElement('span');
+    errSpan.className = 'field-error';
+    errSpan.setAttribute('data-for', input.id || input.name);
+    errSpan.setAttribute('aria-live', 'polite');
+    errSpan.textContent = message;
+
+    // Try to insert after the associated <label>
+    var label = document.querySelector('label[for="' + input.id + '"]');
+    if (label && label.nextSibling) {
+      label.parentNode.insertBefore(errSpan, label.nextSibling);
+    } else if (label) {
+      label.parentNode.appendChild(errSpan);
+    } else {
+      // No label found — append right after the input
+      if (input.nextSibling) {
+        input.parentNode.insertBefore(errSpan, input.nextSibling);
+      } else {
+        input.parentNode.appendChild(errSpan);
+      }
+    }
+  }
+
+  /* ---------- Bind real-time listeners on booking form fields ---------- */
+  (function bindBookingListeners() {
+    var form = document.querySelector('.booking-form form') || document.getElementById('bookingForm');
+    if (!form) return; // not on the booking page
+
+    // Select all relevant inputs by name/id
+    var fieldIds = ['firstName', 'lastName', 'email', 'passport', 'passengerCount'];
+    var fieldNames = ['firstName', 'lastName', 'email', 'passport', 'passengerCount', 'cabinClass'];
+
+    fieldIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', updateValidationUI);
+      el.addEventListener('change', updateValidationUI);
+    });
+
+    fieldNames.forEach(function (name) {
+      var els = document.querySelectorAll('[name="' + name + '"]');
+      els.forEach(function (el) {
+        if (el.dataset.validationBound) return; // avoid double-binding
+        el.dataset.validationBound = 'true';
+        el.addEventListener('input', updateValidationUI);
+        el.addEventListener('change', updateValidationUI);
+      });
+    });
+  })();
+
   /* ---------- Booking Wizard: validateField() ---------- */
 
   /**
