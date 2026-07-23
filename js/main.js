@@ -578,6 +578,96 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   })();
 
+  /* ---------- Booking Wizard: Step Navigation ---------- */
+
+  /**
+   * switchWizardStep — Show the target step, hide all others,
+   * update the progress bar, and set data-current-step on the wizard root.
+   *
+   * @param {HTMLElement} wizardRoot  The #booking-wizard form element.
+   * @param {number}      targetStep  1 | 2 | 3
+   */
+  function switchWizardStep(wizardRoot, targetStep) {
+    // Clamp to valid range
+    if (targetStep < 1 || targetStep > 3) return;
+
+    // Update data-current-step on the wizard root
+    wizardRoot.setAttribute('data-current-step', String(targetStep));
+
+    // --- Toggle visibility of each wizard-step fieldset ---
+    var steps = wizardRoot.querySelectorAll('.wizard-step');
+    steps.forEach(function (step) {
+      var stepNum = parseInt(step.getAttribute('data-step'), 10);
+      if (stepNum === targetStep) {
+        step.removeAttribute('hidden');
+        step.classList.add('active');
+      } else {
+        step.setAttribute('hidden', '');
+        step.classList.remove('active');
+      }
+    });
+
+    // --- Sync progress bar indicators ---
+    var progressBar = wizardRoot.querySelector('.progress-bar');
+    if (!progressBar) return;
+    var indicators = progressBar.querySelectorAll('.step');
+    indicators.forEach(function (indicator) {
+      var indStep = parseInt(indicator.getAttribute('data-step'), 10);
+      if (indStep === targetStep) {
+        indicator.classList.add('active');
+      } else {
+        indicator.classList.remove('active');
+      }
+    });
+
+    // --- Update progress bar fill width / text ---
+    var progressFill = progressBar.querySelector('.progress-fill');
+    var progressLabel = progressBar.querySelector('.progress-label');
+    if (progressFill) {
+      var pct = Math.round((targetStep / 3) * 100);
+      progressFill.style.width = pct + '%';
+    }
+    if (progressLabel) {
+      progressLabel.textContent = 'Step ' + targetStep + ' of 3';
+    }
+
+    // --- Hide receipt container when navigating between steps ---
+    var receiptContainer = document.getElementById('receipt-container');
+    if (receiptContainer) {
+      receiptContainer.setAttribute('hidden', '');
+    }
+  }
+
+  /**
+   * Attach Next / Back button listeners to the booking wizard.
+   * Only runs when #booking-wizard exists in the DOM (i.e. on booking.html).
+   */
+  (function initWizardNavigation() {
+    var wizardRoot = document.getElementById('booking-wizard');
+    if (!wizardRoot) return; // not on the booking page
+
+    // Wire every [data-next] button inside the wizard
+    var nextButtons = wizardRoot.querySelectorAll('[data-next]');
+    nextButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextStep = parseInt(btn.getAttribute('data-next'), 10);
+        switchWizardStep(wizardRoot, nextStep);
+      });
+    });
+
+    // Wire every [data-prev] button inside the wizard
+    var backButtons = wizardRoot.querySelectorAll('[data-prev]');
+    backButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var prevStep = parseInt(btn.getAttribute('data-prev'), 10);
+        switchWizardStep(wizardRoot, prevStep);
+      });
+    });
+
+    // Initialise: ensure step 1 is visible and progress bar reflects it
+    switchWizardStep(wizardRoot, 1);
+  })();
+
   /* ---------- Booking Wizard: validateField() ---------- */
 
   /**
