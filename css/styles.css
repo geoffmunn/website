@@ -55,8 +55,10 @@
   --radius-full:       9999px;
 
   /* -- Glassmorphism -- */
-  --glass-bg:          rgba(255, 255, 255, 0.03);
-  --glass-border:      1px solid rgba(255, 255, 255, 0.08);
+  --bg-card-glass:       rgba(255, 255, 255, 0.03);
+  --border-glass:        rgba(255, 255, 255, 0.08);
+  --glass-bg:            var(--bg-card-glass);
+  --glass-border:        1px solid var(--border-glass);
 
   /* -- Transitions -- */
   --transition-fast:   150ms ease;
