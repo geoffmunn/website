@@ -376,16 +376,16 @@
     <div class="container destinations-page">
 
       <!-- Sidebar Filters -->
-      <aside class="filters-sidebar glass-panel" aria-label="Filter destinations">
+      <aside class='filters' aria-label="Filter destinations">
         <h2>Filters</h2>
 
         <!-- Search -->
         <div class="filter-group">
-          <label class="filter-group__label" for="search-input">Search</label>
+          <label for="search-input">Search</label>
           <input
             type="text"
             id="search-input"
-            class="search-input"
+            name="search"
             placeholder="Search destinations..."
             autocomplete="off"
           >
@@ -393,36 +393,38 @@
 
         <!-- Category -->
         <div class="filter-group">
-          <span class="filter-group__label">Category</span>
-          <div class="category-filters" role="group" aria-label="Destination categories">
-            <label>
-              <input type="checkbox" value="Orbit" checked> Orbit
-            </label>
-            <label>
-              <input type="checkbox" value="Luna" checked> Luna
-            </label>
-            <label>
-              <input type="checkbox" value="Mars" checked> Mars
-            </label>
-            <label>
-              <input type="checkbox" value="DeepSpace" checked> Deep Space
-            </label>
-          </div>
+          <fieldset>
+            <legend class="filter-group__label">Category</legend>
+            <div class="category-filters" role="group" aria-label="Destination categories">
+              <label>
+                <input type="checkbox" name="category" value="Orbit" checked> Orbit
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="Luna" checked> Luna
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="Mars" checked> Mars
+              </label>
+              <label>
+                <input type="checkbox" name="category" value="DeepSpace" checked> Deep Space
+              </label>
+            </div>
+          </fieldset>
         </div>
 
         <!-- Price Range -->
         <div class="filter-group">
-          <label class="filter-group__label" for="price-range">Max Price per Night</label>
+          <label for="price-range">Max $</label>
           <input
             type="range"
             id="price-range"
-            class="price-range"
+            name="maxPrice"
             min="500"
             max="15000"
             step="500"
             value="15000"
           >
-          <output class="price-range__output" id="price-output">$15,000</output>
+          <output id="price-output" for="price-range">$15,000</output>
         </div>
       </aside>
 
