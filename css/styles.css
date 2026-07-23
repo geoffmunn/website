@@ -16,9 +16,12 @@
   --starlight:      #F5F7FA;
   --nebula-purple:  #A855F7;
   --alert-red:      #FF6B6B;
+  --primary-color:  #1A3A5C;
+  --accent-gold:    #D4A843;
 
   /* — Typography — */
-  --font-body:      'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:      var(--font-family-sans-serif);
   --font-display:   'Orbitron', sans-serif;
 
   /* Fluid type scale (clamp) */
