@@ -8,6 +8,10 @@
 
 /* ---------- Core Design Tokens ---------- */
 :root {
+  /* -- Glow Effects -- */
+  --primary-glow:      #00f2fe;
+  --secondary-glow:    #4facfe;
+
   /* -- Colors -- */
   --space-black:       #0B0C10;
   --neon-cyan:         #45A29E;
