@@ -37,30 +37,78 @@ document.addEventListener('DOMContentLoaded', function () {
     item.classList.toggle('active', href === currentPath);
   });
 
-  /* ---------- Hero Parallax Starfield ---------- */
-  var stars = document.querySelectorAll('.hero__star');
-  if (stars.length) {
+  /* ---------- Hero Parallax Starfield (Canvas) ---------- */
+  (function () {
+    var canvas = document.querySelector('.hero__starfield-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
     var heroSection = document.querySelector('.hero');
-    var onScrollParallax = function () {
-      if (!heroSection) return;
-      var rect = heroSection.getBoundingClientRect();
-      if (rect.bottom < 0) return; // skip when scrolled past
-      requestAnimationFrame(function () {
-        var scrollY = window.scrollY;
-        stars.forEach(function (star) {
-          var speed = parseFloat(star.style.getPropertyValue('--speed')) || 0.3;
-          star.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+    if (!heroSection) return;
+
+    var STAR_COUNT = 200;
+    var stars = [];
+    var animFrameId = null;
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /** Resize canvas to match the hero section */
+    function resize() {
+      canvas.width = heroSection.offsetWidth;
+      canvas.height = heroSection.offsetHeight;
+    }
+
+    /** Create star data with random positions and parallax layers */
+    function initStars() {
+      stars.length = 0;
+      for (var i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5 + 0.5,
+          opacity: Math.random() * 0.6 + 0.2,
+          speed: Math.random() * 0.3 + 0.1 // parallax speed factor
         });
-      });
-    };
-    // Assign staggered speeds
-    var speeds = [0.15, 0.25, 0.35, 0.2, 0.3];
-    stars.forEach(function (star, i) {
-      star.style.setProperty('--speed', speeds[i] || 0.2);
+      }
+    }
+
+    /** Draw all stars with current scroll offset applied */
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var scrollY = window.scrollY;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var offsetY = scrollY * s.speed;
+        var drawY = ((s.y - offsetY) % canvas.height + canvas.height) % canvas.height;
+        ctx.globalAlpha = s.opacity;
+        ctx.fillStyle = '#F5F7FA';
+        ctx.beginPath();
+        ctx.arc(s.x, drawY, s.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /** Animation loop — only redraw on scroll, not continuously */
+    var ticking = false;
+    function onScroll() {
+      if (!ticking) {
+        requestAnimationFrame(function () {
+          draw();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    resize();
+    initStars();
+    draw();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      resize();
+      initStars();
+      draw();
     });
-    onScrollParallax();
-    window.addEventListener('scroll', onScrollParallax, { passive: true });
-  }
+  })();
 
   /* ---------- Dynamic Counters (Intersection Observer) ---------- */
   var counterNumbers = document.querySelectorAll('.counter-card__number[data-target]');
