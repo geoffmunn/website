@@ -742,6 +742,48 @@ label:has(input[type="checkbox"]) input[type="checkbox"]:checked {
   accent-color: var(--neon-blue);
 }
 
+/* ---------- Destinations Layout ---------- */
+.container.destinations-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.container.destinations-layout header,
+.container.destinations-layout nav {
+  position: sticky;
+  top: 64px;
+  z-index: 100;
+  background: var(--space-black);
+}
+
+/* Mobile: aside stacks above main (filters first, results below) */
+.container.destinations-layout aside {
+  order: -1;
+  max-width: 100%;
+  border-right-radius: 0;
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+/* Desktop: side-by-side — main on left, aside on right */
+@media (min-width: 1024px) {
+  .container.destinations-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .container.destinations-layout main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .container.destinations-layout aside {
+    order: 0;
+    flex: 0 0 auto;
+  }
+}
+
 /* ---------- Responsive Adjustments ---------- */
 @media (max-width: 767px) {
   .grid-wrap {
