@@ -169,14 +169,19 @@ img, svg, video {
 }
 
 /* ---------- Glassmorphic Panel ---------- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  padding: var(--space-6);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
 @supports (backdrop-filter: blur(8px)) {
   .glass-panel {
-    background: var(--glass-bg);
-    border: var(--glass-border);
-    border-radius: var(--radius-xl);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.35),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
@@ -185,9 +190,6 @@ img, svg, video {
 @supports not (backdrop-filter: blur(8px)) {
   .glass-panel {
     background: rgba(11, 12, 16, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-xl);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   }
 }
 
