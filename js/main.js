@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- Destinations Page Logic ---------- */
-  var destinations = [
+  var DESTINATIONS = [
     {
       id: 'orbit-1',
       name: 'Low Earth Orbit',
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
 
       // Filter
-      var filtered = destinations.filter(function (dest) {
+      var filtered = DESTINATIONS.filter(function (dest) {
         var matchesCategory = activeCategories.indexOf(dest.category) !== -1;
         var matchesPrice = dest.pricePerNight <= maxPrice;
         var matchesSearch = !query ||
@@ -326,6 +326,17 @@ document.addEventListener('DOMContentLoaded', function () {
     /** Update price output display */
     function updatePriceDisplay() {
       priceOutput.value = formatPrice(priceRange.value);
+    }
+
+    /** Initialize the destinations page: pre-check all category filters, set defaults, then render */
+    function initDestinationsPage() {
+      // Pre-select all checkboxes so the full list renders on load
+      categoryCheckboxes.forEach(function (cb) {
+        cb.checked = true;
+      });
+
+      updatePriceDisplay();
+      renderDestinations();
     }
 
     // --- Event wiring ---
@@ -355,8 +366,8 @@ document.addEventListener('DOMContentLoaded', function () {
     /** Open the detail modal for a given destination ID */
     function openDetailModal(id) {
       var dest = null;
-      for (var i = 0; i < destinations.length; i++) {
-        if (destinations[i].id === id) { dest = destinations[i]; break; }
+      for (var i = 0; i < DESTINATIONS.length; i++) {
+        if (DESTINATIONS[i].id === id) { dest = DESTINATIONS[i]; break; }
       }
       if (!dest) return;
 
@@ -392,8 +403,8 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    // Initial render
-    renderDestinations();
+    // Initial render via initDestinationsPage()
+    initDestinationsPage();
   }
 
   /* ---------- Booking Wizard: Real-Time Validation UI ---------- */
