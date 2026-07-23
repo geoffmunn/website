@@ -289,15 +289,34 @@ document.addEventListener('DOMContentLoaded', function () {
       gridContainer.appendChild(emptyDiv);
     }
 
+    /** Internal model of currently selected categories */
+    var selectedCategories = [];
+
+    /**
+     * updateFilterGrid — Rebuild the internal category model from the DOM,
+     * toggle visual "active" classes on each category filter label, then
+     * re-render the destinations grid.
+     */
+    function updateFilterGrid() {
+      selectedCategories.length = 0;
+      categoryCheckboxes.forEach(function (cb) {
+        var label = cb.closest('label');
+        if (cb.checked) {
+          selectedCategories.push(cb.value);
+          if (label) label.classList.add('active');
+        } else {
+          if (label) label.classList.remove('active');
+        }
+      });
+      renderDestinations();
+    }
+
     /** Main render pipeline: filter data, clear grid, render cards or empty state */
     function renderDestinations() {
       // Gather active filters
       var query = (searchInput.value || '').toLowerCase();
       var maxPrice = parseInt(priceRange.value, 10);
-      var activeCategories = [];
-      categoryCheckboxes.forEach(function (cb) {
-        if (cb.checked) activeCategories.push(cb.value);
-      });
+      var activeCategories = selectedCategories.slice();
 
       // Filter
       var filtered = DESTINATIONS.filter(function (dest) {
@@ -328,15 +347,16 @@ document.addEventListener('DOMContentLoaded', function () {
       priceOutput.value = formatPrice(priceRange.value);
     }
 
-    /** Initialize the destinations page: pre-check all category filters, set defaults, then render */
+    /** Initialize the destinations page: pre-check all category filters, sync visual state, then render */
     function initDestinationsPage() {
       // Pre-select all checkboxes so the full list renders on load
       categoryCheckboxes.forEach(function (cb) {
         cb.checked = true;
+        var label = cb.closest('label');
+        if (label) label.classList.add('active');
       });
-
+      updateFilterGrid();
       updatePriceDisplay();
-      renderDestinations();
     }
 
     // --- Event wiring ---
@@ -350,9 +370,9 @@ document.addEventListener('DOMContentLoaded', function () {
       renderDestinations();
     });
 
-    // Category checkboxes
+    // Category checkboxes — each toggle calls updateFilterGrid()
     categoryCheckboxes.forEach(function (cb) {
-      cb.addEventListener('change', renderDestinations);
+      cb.addEventListener('change', updateFilterGrid);
     });
 
     // Detail button clicks (event delegation on the grid)
