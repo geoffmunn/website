@@ -23,6 +23,7 @@
   --text-muted:        #8a8f9d;
 
   /* -- Typography Scale -- */
+  --font-family-base: 'Segoe UI', system-ui, sans-serif;
   --font-display:      'Orbitron', sans-serif;
   --font-body:         'Inter', system-ui, sans-serif;
 
