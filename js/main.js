@@ -347,4 +347,62 @@ document.addEventListener('DOMContentLoaded', function () {
     // Initial render
     renderDestinations();
   }
+
+  /* ---------- Booking Wizard: validateField() ---------- */
+
+  /**
+   * Validate a single form field by ID using the HTML5 Constraint Validation API.
+   * Returns true when the field passes, false otherwise.
+   * Sets custom validity messages inline so the user sees feedback before submit.
+   */
+  window.validateField = function (fieldId) {
+    var input = document.getElementById(fieldId);
+    if (!input) return false;
+
+    var value = input.value.trim();
+    var error = '';
+
+    // --- Space Passport: ^[A-Z]{2}-\d{6}$ ---
+    if (input.classList.contains('passport-input') || input.name === 'passport') {
+      var passportRe = /^[A-Z]{2}-\d{6}$/;
+      if (!value) {
+        error = 'Passport number is required.';
+      } else if (!passportRe.test(value)) {
+        error = 'Invalid format. Expected two uppercase letters, a dash, then six digits (e.g. UX-123456).';
+      }
+    }
+
+    // --- Email field ---
+    else if (input.type === 'email' || input.name === 'email') {
+      if (!value) {
+        error = 'Email address is required.';
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        error = 'Please enter a valid email address.';
+      }
+    }
+
+    // --- Text fields (First Name / Last Name) ---
+    else if (input.type === 'text' && (input.name === 'firstName' || input.name === 'lastName')) {
+      if (!value) {
+        error = 'This field is required.';
+      } else if (value.length < 2) {
+        error = 'Must be at least 2 characters.';
+      }
+    }
+
+    // --- Radio groups (Cabin Class — Step 1) ---
+    else if (input.type === 'radio') {
+      var group = document.querySelectorAll('input[name="' + input.name + '"]');
+      var checked = false;
+      group.forEach(function (r) { if (r.checked) checked = true; });
+      // If none in the group are checked, flag it
+      if (!checked) {
+        error = 'Please select a cabin class.';
+      }
+    }
+
+    input.setCustomValidity(error);
+    input.reportValidity();
+    return error === '';
+  };
 });
