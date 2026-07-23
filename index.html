@@ -7,7 +7,41 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- build tasks add the shared nav and this page's sections here -->
+  <!-- Global Navigation -->
+  <nav class="global-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-brand" aria-label="Aetheria — Home">
+        <span class="nav-brand__icon" aria-hidden="true">✦</span>
+        <span class="nav-brand__text">AETHERIA</span>
+      </a>
+
+      <!-- Responsive Menu Trigger (visible < 768px) -->
+      <button
+        class="nav-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-menu-trigger__icon" aria-hidden="true">
+          <span class="nav-menu-trigger__line"></span>
+          <span class="nav-menu-trigger__line"></span>
+          <span class="nav-menu-trigger__line"></span>
+        </span>
+      </button>
+
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html" role="menuitem" class="active">Home</a></li>
+        <li role="none"><a href="destinations.html" role="menuitem">Destinations</a></li>
+        <li role="none"><a href="voyages.html" role="menuitem">Voyages</a></li>
+        <li role="none"><a href="about.html" role="menuitem">About</a></li>
+        <li role="none"><a href="contact.html" role="menuitem">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="mainContent">
+  </main>
   <script src="js/main.js"></script>
 </body>
 </html>
