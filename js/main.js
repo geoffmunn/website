@@ -135,4 +135,216 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  /* ---------- Destinations Page Logic ---------- */
+  var destinations = [
+    {
+      id: 'orbit-1',
+      name: 'Low Earth Orbit',
+      category: 'Orbit',
+      pricePerNight: 5000,
+      durationDays: 3,
+      description: 'Experience weightlessness and see the sunrise 16 times a day aboard our orbital station.',
+      imageURL: 'linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)'
+    },
+    {
+      id: 'luna-1',
+      name: 'Lunar Gateway',
+      category: 'Luna',
+      pricePerNight: 8000,
+      durationDays: 7,
+      description: 'Walk on the moon and stay in our luxury crater-side habitat with panoramic Earth views.',
+      imageURL: 'linear-gradient(135deg, #2d2d44, #4a4a6a, #c0c0d0)'
+    },
+    {
+      id: 'mars-1',
+      name: 'Mars Colony Alpha',
+      category: 'Mars',
+      pricePerNight: 12000,
+      durationDays: 30,
+      description: 'Live among the red dunes in our pressurized domes with simulated Earth-like conditions.',
+      imageURL: 'linear-gradient(135deg, #8b4513, #cd853f, #f4a460)'
+    },
+    {
+      id: 'deep-1',
+      name: 'Titan Explorer',
+      category: 'DeepSpace',
+      pricePerNight: 15000,
+      durationDays: 60,
+      description: 'Journey to Saturn\'s largest moon and explore methane lakes beneath an orange sky.',
+      imageURL: 'linear-gradient(135deg, #1a0a2e, #4a2060, #8b5fbf)'
+    },
+    {
+      id: 'orbit-2',
+      name: 'Geostationary Lounge',
+      category: 'Orbit',
+      pricePerNight: 7500,
+      durationDays: 5,
+      description: 'Relax in a fixed-position orbital resort with uninterrupted views of your home continent.',
+      imageURL: 'linear-gradient(135deg, #0a192f, #172a45, #303c55)'
+    },
+    {
+      id: 'deep-2',
+      name: 'Europa Sub-Surface',
+      category: 'DeepSpace',
+      pricePerNight: 14000,
+      durationDays: 45,
+      description: 'Dive beneath the ice crust of Jupiter\'s moon and discover alien ocean ecosystems.',
+      imageURL: 'linear-gradient(135deg, #0a2e4a, #1a5276, #5dade2)'
+    }
+  ];
+
+  // Only run on the destinations page
+  var gridContainer = document.getElementById('grid-container');
+  if (gridContainer) {
+    var searchInput = document.getElementById('search-input');
+    var priceRange = document.getElementById('price-range');
+    var priceOutput = document.getElementById('price-output');
+    var categoryCheckboxes = document.querySelectorAll('.category-filters input[type="checkbox"]');
+    var detailModal = document.getElementById('detail-modal');
+
+    /** Format a number as currency */
+    function formatPrice(value) {
+      return '$' + Number(value).toLocaleString();
+    }
+
+    /** Create a destination card element */
+    function createCard(dest) {
+      var card = document.createElement('article');
+      card.className = 'dest-card glass-panel';
+      card.setAttribute('data-id', dest.id);
+      card.innerHTML =
+        '<div class="dest-card__image" style="background: ' + dest.imageURL + '">' +
+          '<span class="dest-card__badge">' + dest.category + '</span>' +
+        '</div>' +
+        '<div class="dest-card__body">' +
+          '<h3>' + dest.name + '</h3>' +
+          '<p>' + dest.description + '</p>' +
+          '<div class="dest-card__meta">' +
+            '<span>' + dest.durationDays + ' days</span>' +
+            '<span class="dest-card__price">' + formatPrice(dest.pricePerNight) + '/night</span>' +
+          '</div>' +
+          '<button class="btn btn--primary dest-card__btn" data-detail-btn="' + dest.id + '">View Details</button>' +
+        '</div>';
+      return card;
+    }
+
+    /** Render empty-state message when no results match */
+    function renderEmptyState() {
+      var emptyDiv = document.createElement('div');
+      emptyDiv.className = 'empty-results';
+      emptyDiv.setAttribute('role', 'status');
+      emptyDiv.innerHTML =
+        '<div class="empty-results__icon" aria-hidden="true">&#9883;</div>' +
+        '<h3>No Destinations Available</h3>' +
+        '<p>Try adjusting your filters to find what you\'re looking for.</p>';
+      gridContainer.appendChild(emptyDiv);
+    }
+
+    /** Main render pipeline: filter data, clear grid, render cards or empty state */
+    function renderDestinations() {
+      // Gather active filters
+      var query = (searchInput.value || '').toLowerCase();
+      var maxPrice = parseInt(priceRange.value, 10);
+      var activeCategories = [];
+      categoryCheckboxes.forEach(function (cb) {
+        if (cb.checked) activeCategories.push(cb.value);
+      });
+
+      // Filter
+      var filtered = destinations.filter(function (dest) {
+        var matchesCategory = activeCategories.indexOf(dest.category) !== -1;
+        var matchesPrice = dest.pricePerNight <= maxPrice;
+        var matchesSearch = !query ||
+          dest.name.toLowerCase().indexOf(query) !== -1 ||
+          dest.description.toLowerCase().indexOf(query) !== -1;
+        return matchesCategory && matchesPrice && matchesSearch;
+      });
+
+      // Clear grid
+      gridContainer.innerHTML = '';
+
+      // Conditional check: render cards or empty state
+      if (filtered.length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      filtered.forEach(function (dest) {
+        gridContainer.appendChild(createCard(dest));
+      });
+    }
+
+    /** Update price output display */
+    function updatePriceDisplay() {
+      priceOutput.value = formatPrice(priceRange.value);
+    }
+
+    // --- Event wiring ---
+
+    // Search input
+    searchInput.addEventListener('input', renderDestinations);
+
+    // Price range slider
+    priceRange.addEventListener('input', function () {
+      updatePriceDisplay();
+      renderDestinations();
+    });
+
+    // Category checkboxes
+    categoryCheckboxes.forEach(function (cb) {
+      cb.addEventListener('change', renderDestinations);
+    });
+
+    // Detail button clicks (event delegation on the grid)
+    gridContainer.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-detail-btn]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-detail-btn');
+      openDetailModal(id);
+    });
+
+    /** Open the detail modal for a given destination ID */
+    function openDetailModal(id) {
+      var dest = null;
+      for (var i = 0; i < destinations.length; i++) {
+        if (destinations[i].id === id) { dest = destinations[i]; break; }
+      }
+      if (!dest) return;
+
+      document.getElementById('modal-title').textContent = dest.name;
+      document.getElementById('modal-category').textContent = dest.category;
+      document.getElementById('modal-description').textContent = dest.description;
+      document.getElementById('modal-price').textContent = formatPrice(dest.pricePerNight);
+      document.getElementById('modal-duration').textContent = dest.durationDays + ' days';
+      document.getElementById('modal-header').style.background = dest.imageURL;
+
+      // Select Voyage button saves to localStorage and routes
+      var selectBtn = document.getElementById('modal-select-btn');
+      selectBtn.setAttribute('href', 'booking.html?destination=' + encodeURIComponent(id));
+
+      detailModal.showModal();
+    }
+
+    // Close modal: close button
+    var modalCloseBtn = detailModal.querySelector('[data-close-modal]');
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', function () {
+        detailModal.close();
+      });
+    }
+
+    // Close modal: click outside (on backdrop)
+    detailModal.addEventListener('click', function (e) {
+      var rect = detailModal.getBoundingClientRect();
+      var clickedInside = (e.clientX >= rect.left && e.clientX <= rect.right &&
+                          e.clientY >= rect.top  && e.clientY <= rect.bottom);
+      if (!clickedInside) {
+        detailModal.close();
+      }
+    });
+
+    // Initial render
+    renderDestinations();
+  }
 });
