@@ -174,6 +174,43 @@ img, svg, video {
   color: var(--space-black);
 }
 
+/* ---------- Glassmorphic Panel ---------- */
+@supports (backdrop-filter: blur(8px)) {
+  .glass-panel {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  .glass-panel {
+    background: rgba(11, 12, 16, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Centering modifiers */
+.glass-panel--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.glass-panel--grid-center {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
