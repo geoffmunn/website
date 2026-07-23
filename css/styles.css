@@ -18,6 +18,10 @@
   --starlight:         #F5F7FA;
   --bg-dark-core:      #0a0b10;
 
+  /* -- Text Colors -- */
+  --text-primary:      #f5f6fa;
+  --text-muted:        #8a8f9d;
+
   /* -- Typography Scale -- */
   --font-display:      'Orbitron', sans-serif;
   --font-body:         'Inter', system-ui, sans-serif;
