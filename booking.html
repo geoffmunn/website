@@ -7,7 +7,143 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- build tasks add the shared nav and this page's sections here -->
+  <main class="booking-page">
+    <!-- Progress Indicator Bar -->
+    <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+      <div class="progress-step active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">Voyage Options</span>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">Passenger Details</span>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">Summary &amp; Receipt</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Voyage Configuration -->
+    <fieldset class="booking-step" id="step-1">
+      <legend>Voyage Configuration</legend>
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination" name="destination" required>
+            <option value="" disabled selected>Choose a destination</option>
+            <option value="mars-colony">Mars Colony</option>
+            <option value="europa-outpost">Europa Outpost</option>
+            <option value="titan-haven">Titan Haven</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <fieldset>
+            <legend>Cabin Class</legend>
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="cabinClass" value="economy" data-multiplier="1.0" checked />
+                Economy (×1.0)
+              </label>
+              <label>
+                <input type="radio" name="cabinClass" value="suite" data-multiplier="1.5" />
+                Suite (×1.5)
+              </label>
+              <label>
+                <input type="radio" name="cabinClass" value="apex-royal" data-multiplier="3.0" />
+                Apex Royal (×3.0)
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-group">
+          <label for="passengers">Number of Passengers</label>
+          <input type="number" id="passengers" name="passengers" min="1" max="20" value="1" required />
+        </div>
+
+        <button type="button" class="btn-next" data-goto="2">Next</button>
+      </form>
+    </fieldset>
+
+    <!-- Step 2: Passenger Manifest & Custom Validation -->
+    <fieldset class="booking-step" id="step-2" hidden>
+      <legend>Passenger Details</legend>
+      <form id="passenger-form">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required />
+          <span class="field-error" id="firstName-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required />
+          <span class="field-error" id="lastName-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+          <span class="field-error" id="email-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="passport">Space Passport</label>
+          <input type="text" id="passport" name="passport" pattern="[A-Z]{2}-\d{6}" placeholder="e.g. UX-123456" required />
+          <span class="field-error" id="passport-error"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-back" data-goto="1">Back</button>
+          <button type="button" class="btn-next" data-goto="3">Next</button>
+        </div>
+      </form>
+    </fieldset>
+
+    <!-- Step 3: Summary & Receipt -->
+    <fieldset class="booking-step" id="step-3" hidden>
+      <legend>Summary &amp; Receipt</legend>
+      <div class="receipt-summary">
+        <div class="receipt-sidebar" id="receipt-sidebar">
+          <h3>Booking Summary</h3>
+          <dl>
+            <dt>Destination</dt><dd id="summary-destination">—</dd>
+            <dt>Cabin Class</dt><dd id="summary-cabin">—</dd>
+            <dt>Passengers</dt><dd id="summary-passengers">—</dd>
+            <dt>Base Price</dt><dd id="summary-base">—</dd>
+            <dt>Multiplier</dt><dd id="summary-multiplier">—</dd>
+            <dt>Orbital Tax</dt><dd id="summary-tax">—</dd>
+            <dt class="total-row">Total</dt><dd class="total-row" id="summary-total">—</dd>
+          </dl>
+        </div>
+
+        <div class="receipt-details">
+          <h3>Passenger Details</h3>
+          <dl>
+            <dt>Name</dt><dd id="summary-name">—</dd>
+            <dt>Email</dt><dd id="summary-email">—</dd>
+            <dt>Passport</dt><dd id="summary-passport">—</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-back" data-goto="2">Back</button>
+        <button type="button" class="btn-confirm" id="confirm-booking">Confirm Booking</button>
+      </div>
+    </fieldset>
+
+    <!-- Virtual Receipt (shown after confirmation) -->
+    <div id="final-receipt" class="final-receipt" hidden>
+      <h2>Booking Confirmed</h2>
+      <p class="confirmation-token" id="confirmation-token"></p>
+      <dl id="receipt-items"></dl>
+    </div>
+  </main>
   <script src="js/main.js"></script>
 </body>
 </html>
