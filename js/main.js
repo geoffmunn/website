@@ -1,3 +1,25 @@
+// Testimonial data
+var testimonials = [
+  {
+    name: 'Elena Vasquez',
+    text: 'The Northern Lights voyage changed my life. The guides were incredible, and every detail was thoughtfully planned from start to finish.',
+    imageUrl: '',
+    rating: 5
+  },
+  {
+    name: 'James Okafor',
+    text: 'We sailed through the Mediterranean in early autumn — warm seas, hidden coves, and a crew that felt like family. Already planning our next trip.',
+    imageUrl: '',
+    rating: 5
+  },
+  {
+    name: 'Sofia Lindgren',
+    text: 'From booking to debarking, everything ran smoothly. The attention to dietary needs and accessibility was above and beyond what I expected.',
+    imageUrl: '',
+    rating: 4
+  }
+];
+
 // observeScroll() — detect the viewport's active section and reflect it on the navbar
 function observeScroll() {
   var sections = document.querySelectorAll('main > section[id], main > header[id]');
