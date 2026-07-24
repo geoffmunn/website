@@ -3,11 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Index</title>
+  <title>Aetheria Space Excursions — Luxury Space Tourism</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- build tasks add the shared nav and this page's sections here -->
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" class="nav__logo" aria-label="Aetheria Home">
+        <span class="nav__logo-icon">✦</span> Aetheria
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html" class="nav__link nav__link--active">Home</a></li>
+        <li><a href="destinations.html" class="nav__link">Destinations</a></li>
+        <li><a href="booking.html" class="nav__link">Book a Trip</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Beyond the Stars,<br>Beyond Imagination</h1>
+        <p class="hero__subtitle">Experience the cosmos like never before. Aetheria offers luxury space excursions to destinations you only dreamed of.</p>
+        <a href="booking.html" class="btn btn--primary">Begin Your Journey</a>
+      </div>
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <h2 class="section-title">Why Choose Aetheria</h2>
+      <div class="features__grid">
+
+        <article class="feature-card glass">
+          <div class="feature-card__icon" aria-hidden="true">🚀</div>
+          <h3 class="feature-card__title">Premium Vessels</h3>
+          <p class="feature-card__text">Our fleet features the most advanced spacecraft ever built, combining cutting-edge technology with five-star comfort.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-card__icon" aria-hidden="true">🌍</div>
+          <h3 class="feature-card__title">Unmatched Destinations</h3>
+          <p class="feature-card__text">From lunar retreats to orbital resorts, explore destinations that redefine what's possible in space travel.</p>
+        </article>
+
+        <article class="feature-card glass">
+          <div class="feature-card__icon" aria-hidden="true">⭐</div>
+          <h3 class="feature-card__title">White-Glove Service</h3>
+          <p class="feature-card__text">Every detail is curated for your comfort. Personal concierge, gourmet dining, and bespoke itineraries await.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Destinations Preview -->
+    <section class="destinations-preview" id="preview">
+      <h2 class="section-title">Featured Destinations</h2>
+      <div class="destinations-preview__grid">
+
+        <article class="dest-card glass">
+          <div class="dest-card__image dest-card__image--lunar" aria-hidden="true"></div>
+          <div class="dest-card__body">
+            <h3 class="dest-card__title">Lunar Retreat</h3>
+            <p class="dest-card__desc">A serene getaway on the Moon's surface. Walk where legends walked, rest in luxury.</p>
+            <span class="dest-card__price">From $250,000</span>
+          </div>
+        </article>
+
+        <article class="dest-card glass">
+          <div class="dest-card__image dest-card__image--orbital" aria-hidden="true"></div>
+          <div class="dest-card__body">
+            <h3 class="dest-card__title">Orbital Resort</h3>
+            <p class="dest-card__desc">Experience 16 sunrises a day from our floating station above Earth.</p>
+            <span class="dest-card__price">From $450,000</span>
+          </div>
+        </article>
+
+        <article class="dest-card glass">
+          <div class="dest-card__image dest-card__image--mars" aria-hidden="true"></div>
+          <div class="dest-card__body">
+            <h3 class="dest-card__title">Mars Expedition</h3>
+            <p class="dest-card__desc">The ultimate adventure. Explore the Red Planet with expert guides and full support.</p>
+            <span class="dest-card__price">From $1,200,000</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+      <div class="cta__content glass">
+        <h2 class="cta__title">Ready to Leave Earth Behind?</h2>
+        <p class="cta__text">Book your journey today and become part of an exclusive community of space explorers.</p>
+        <a href="booking.html" class="btn btn--primary">Reserve Your Seat</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__brand">✦ Aetheria Space Excursions</p>
+      <p class="site-footer__copy">&copy; 2026 Aetheria Space Excursions. All rights reserved.</p>
+    </div>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>

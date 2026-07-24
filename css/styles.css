@@ -1,1 +1,466 @@
-/* Global stylesheet — build tasks add design tokens, base styles and component/section rules. */
+/* ===== Base Reset & Global Styles ===== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--starlight);
+  background-color: var(--space-black);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== Focus Styles ===== */
+
+:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+/* ===== Glassmorphism Utility ===== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+  .glass {
+    background: rgba(26, 26, 46, 0.9);
+  }
+}
+
+/* ===== Buttons ===== */
+
+.btn {
+  display: inline-block;
+  padding: var(--space-3x) var(--space-8x);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+  color: var(--space-black);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 0 30px rgba(69, 162, 158, 0.6);
+}
+
+/* ===== Section Title ===== */
+
+.section-title {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-16x);
+  color: var(--starlight);
+}
+
+/* ===== Navigation ===== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4x) var(--space-6x);
+}
+
+.nav__logo {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--starlight);
+  letter-spacing: 0.08em;
+}
+
+.nav__logo-icon {
+  color: var(--neon-cyan);
+  margin-right: var(--space-2x);
+}
+
+.nav__links {
+  display: flex;
+  gap: var(--space-6x);
+}
+
+.nav__link {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--nebula-gray);
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--neon-cyan);
+}
+
+.nav__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--neon-cyan);
+  border-radius: var(--radius-full);
+}
+
+/* ===== Hero ===== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(69, 162, 158, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(108, 99, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(181, 55, 242, 0.08) 0%, transparent 60%),
+    var(--space-black);
+  z-index: 0;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: var(--space-16x) var(--space-6x);
+}
+
+.hero__title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--space-6x);
+  background: linear-gradient(135deg, var(--starlight), var(--neon-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-size: var(--fs-md);
+  color: var(--nebula-gray);
+  margin-bottom: var(--space-10x);
+  line-height: 1.7;
+}
+
+/* ===== Features ===== */
+
+.features {
+  padding: var(--space-24x) var(--space-6x);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-8x);
+}
+
+.feature-card {
+  padding: var(--space-10x);
+  text-align: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.feature-card__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-6x);
+}
+
+.feature-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-4x);
+  color: var(--starlight);
+}
+
+.feature-card__text {
+  font-size: var(--fs-sm);
+  color: var(--nebula-gray);
+  line-height: 1.7;
+}
+
+/* ===== Destinations Preview ===== */
+
+.destinations-preview {
+  padding: var(--space-24x) var(--space-6x);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.destinations-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-8x);
+}
+
+.dest-card {
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.dest-card__image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.dest-card__image--lunar {
+  background:
+    linear-gradient(135deg, rgba(11, 12, 16, 0.3), transparent),
+    radial-gradient(circle at 50% 40%, #c0c0c0 10%, #808080 30%, #4a4a4a 60%, var(--deep-space) 100%);
+}
+
+.dest-card__image--orbital {
+  background:
+    linear-gradient(135deg, rgba(11, 12, 16, 0.2), transparent),
+    radial-gradient(ellipse at 50% 70%, #1a3a5c 0%, #0d1b2a 50%, var(--deep-space) 100%);
+}
+
+.dest-card__image--mars {
+  background:
+    linear-gradient(135deg, rgba(11, 12, 16, 0.2), transparent),
+    radial-gradient(circle at 40% 50%, #c1440e 0%, #8b3a0f 30%, #5c2a0a 60%, var(--deep-space) 100%);
+}
+
+.dest-card__body {
+  padding: var(--space-6x);
+}
+
+.dest-card__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-3x);
+  color: var(--starlight);
+}
+
+.dest-card__desc {
+  font-size: var(--fs-sm);
+  color: var(--nebula-gray);
+  margin-bottom: var(--space-4x);
+  line-height: 1.6;
+}
+
+.dest-card__price {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--neon-cyan);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ===== CTA ===== */
+
+.cta {
+  padding: var(--space-24x) var(--space-6x);
+  display: flex;
+  justify-content: center;
+}
+
+.cta__content {
+  max-width: 640px;
+  text-align: center;
+  padding: var(--space-16x) var(--space-10x);
+}
+
+.cta__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-4x);
+  color: var(--starlight);
+}
+
+.cta__text {
+  font-size: var(--fs-base);
+  color: var(--nebula-gray);
+  margin-bottom: var(--space-8x);
+  line-height: 1.7;
+}
+
+/* ===== Footer ===== */
+
+.site-footer {
+  border-top: 1px solid var(--glass-border);
+  padding: var(--space-10x) var(--space-6x);
+  text-align: center;
+}
+
+.site-footer__brand {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--starlight);
+  margin-bottom: var(--space-2x);
+}
+
+.site-footer__copy {
+  font-size: var(--fs-xs);
+  color: var(--nebula-gray);
+}
+
+/* ===== Responsive Adjustments ===== */
+
+@media (max-width: 640px) {
+  .nav {
+    flex-direction: column;
+    gap: var(--space-4x);
+  }
+
+  .nav__links {
+    gap: var(--space-4x);
+  }
+
+  .hero__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .section-title {
+    font-size: var(--fs-xl);
+  }
+}
+
+/* ===== Scroll Animations (Intersection Observer hooks) ===== */
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:root {
+  /* ---- Colors ---- */
+  --space-black: #0B0C10;
+  --deep-space: #1A1A2E;
+  --neon-cyan: #45A29E;
+  --neon-blue: #6C63FF;
+  --neon-purple: #B537F2;
+  --starlight: #F5F7FA;
+  --nebula-gray: #8892B0;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  /* ---- Spacing Scale (base 8px) ---- */
+  --space-1x: 0.25rem;   /* 4px */
+  --space-2x: 0.5rem;    /* 8px */
+  --space-3x: 0.75rem;   /* 12px */
+  --space-4x: 1rem;      /* 16px */
+  --space-5x: 1.25rem;   /* 20px */
+  --space-6x: 1.5rem;    /* 24px */
+  --space-8x: 2rem;      /* 32px */
+  --space-10x: 2.5rem;   /* 40px */
+  --space-12x: 3rem;     /* 48px */
+  --space-16x: 4rem;     /* 64px */
+  --space-20x: 5rem;     /* 80px */
+  --space-24x: 6rem;     /* 96px */
+
+  /* ---- Typography ---- */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-body);
+  --fs-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --fs-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-md: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --fs-3xl: clamp(2.5rem, 1.8rem + 3.5vw, 4rem);
+
+  /* ---- Borders & Radius ---- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-glow-cyan: 0 0 20px rgba(69, 162, 158, 0.35);
+  --shadow-glow-blue: 0 0 20px rgba(108, 99, 255, 0.35);
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
