@@ -1,3 +1,16 @@
+/* ===== Design Tokens ===== */
+
+:root {
+  --primary-glow: #00f2fe;
+  --secondary-glow: #4facfe;
+  --bg-dark-core: #0a0b10;
+  --bg-card-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f6fa;
+  --text-muted: #8a8f9d;
+  --font-family-base: 'Segoe UI', system-ui, sans-serif;
+}
+
 /* ===== Base Reset & Global Styles ===== */
 
 *,
