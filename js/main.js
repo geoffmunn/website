@@ -41,6 +41,53 @@ function observeScroll() {
   }, { passive: true });
 }
 
+// Carousel navigation
+var currentSlide = 0;
+
+function initCarousel() {
+  var track = document.querySelector('.carousel__track');
+  var dots = document.querySelectorAll('.carousel__dot');
+  var prevBtn = document.getElementById('carousel-prev');
+  var nextBtn = document.getElementById('carousel-next-btn');
+
+  if (!track || (!prevBtn && !nextBtn)) return;
+
+  var slides = track.querySelectorAll('.carousel__slide');
+  var totalSlides = slides.length;
+  if (totalSlides === 0) return;
+
+  function updateCarousel() {
+    track.style.transform = 'translateX(' + (-currentSlide * 100) + '%)';
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    });
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () {
+      currentSlide = i;
+      updateCarousel();
+    });
+  });
+
+  updateCarousel();
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   observeScroll();
+  initCarousel();
 });
