@@ -8,28 +8,29 @@
 </head>
 <body>
   <main class="booking-page">
-    <!-- Progress Indicator Bar -->
-    <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
-      <div class="progress-step active" data-step="1">
-        <span class="step-number">1</span>
-        <span class="step-label">Voyage Options</span>
+    <div class="booking-form">
+      <!-- Progress Indicator Bar -->
+      <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+        <div class="progress-step active" data-step="1">
+          <span class="step-number">1</span>
+          <span class="step-label">Voyage Options</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="2">
+          <span class="step-number">2</span>
+          <span class="step-label">Passenger Details</span>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="3">
+          <span class="step-number">3</span>
+          <span class="step-label">Summary &amp; Receipt</span>
+        </div>
       </div>
-      <div class="progress-connector"></div>
-      <div class="progress-step" data-step="2">
-        <span class="step-number">2</span>
-        <span class="step-label">Passenger Details</span>
-      </div>
-      <div class="progress-connector"></div>
-      <div class="progress-step" data-step="3">
-        <span class="step-number">3</span>
-        <span class="step-label">Summary &amp; Receipt</span>
-      </div>
-    </div>
 
-    <!-- Step 1: Voyage Configuration -->
+      <!-- Step 1: Voyage Configuration -->
     <fieldset class="booking-step" id="step-1">
       <legend>Voyage Configuration</legend>
-      <form id="booking-form">
+      <form id="voyage-form">
         <div class="form-group">
           <label for="destination">Destination</label>
           <select id="destination" name="destination" required>
@@ -142,6 +143,7 @@
       <h2>Booking Confirmed</h2>
       <p class="confirmation-token" id="confirmation-token"></p>
       <dl id="receipt-items"></dl>
+    </div>
     </div>
   </main>
   <script src="js/main.js"></script>
