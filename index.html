@@ -46,17 +46,41 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="hero__content">
+    <!-- Hero Section — Parallax Starfield -->
+    <header class="hero" id="hero">
+      <!-- Layer 1: Background starfield (moves slower on scroll) -->
+      <div class="hero__layer hero__layer--bg" aria-hidden="true">
+        <span class="star star--1"></span>
+        <span class="star star--2"></span>
+        <span class="star star--3"></span>
+        <span class="star star--4"></span>
+        <span class="star star--5"></span>
+        <span class="star star--6"></span>
+        <span class="star star--7"></span>
+        <span class="star star--8"></span>
+        <span class="star star--9"></span>
+        <span class="star star--10"></span>
+        <span class="star star--11"></span>
+        <span class="star star--12"></span>
+        <span class="star star--13"></span>
+        <span class="star star--14"></span>
+        <span class="star star--15"></span>
+        <span class="star star--16"></span>
+        <span class="star star--17"></span>
+        <span class="star star--18"></span>
+        <span class="star star--19"></span>
+        <span class="star star--20"></span>
+      </div>
+
+      <!-- Layer 2: Foreground content (moves at normal scroll speed) -->
+      <div class="hero__layer hero__layer--fg">
         <h1 class="hero__title">Beyond the Stars,<br>Beyond Imagination</h1>
         <p class="hero__subtitle">Experience the cosmos like never before. Aetheria offers luxury space excursions to destinations you only dreamed of.</p>
-        <a href="booking.html" class="btn btn--primary">Begin Your Journey</a>
+        <a href="/destinations.html" class="btn btn--primary hero__cta">Explore Voyages</a>
       </div>
-      <div class="hero__bg" aria-hidden="true"></div>
-    </section>
+    </header>
 
     <!-- Features Section -->
     <section class="features" id="features">
