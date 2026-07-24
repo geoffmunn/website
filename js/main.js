@@ -1,3 +1,57 @@
+// Voyage catalog — used by the booking engine (booking.html)
+var voyages = [
+  {
+    id: 'voyage-northern-lights',
+    name: 'Northern Lights Orbital',
+    pricePerPerson: 2499,
+    defaultCabin: 'economy',
+    duration: '7 days',
+    description: 'Circle the polar orbit and witness the aurora from above the atmosphere.'
+  },
+  {
+    id: 'voyage-mediterranean',
+    name: 'Mediterranean Drift',
+    pricePerPerson: 1899,
+    defaultCabin: 'economy',
+    duration: '5 days',
+    description: 'Low-orbit cruise with panoramic views of the Mediterranean coastline.'
+  },
+  {
+    id: 'voyage-pacific-rim',
+    name: 'Pacific Rim Circuit',
+    pricePerPerson: 2199,
+    defaultCabin: 'suite',
+    duration: '6 days',
+    description: 'Tour the volcanic arcs and island chains around the Pacific basin.'
+  },
+  {
+    id: 'voyage-arctic-expedition',
+    name: 'Arctic Expedition',
+    pricePerPerson: 3299,
+    defaultCabin: 'suite',
+    duration: '10 days',
+    description: 'Extended polar research voyage with ice-cap flyovers and midnight sun.'
+  },
+  {
+    id: 'voyage-equator-crossing',
+    name: 'Equator Crossing',
+    pricePerPerson: 1599,
+    defaultCabin: 'economy',
+    duration: '4 days',
+    description: 'Short sub-orbital hop crossing the equator with zero-gravity segments.'
+  }
+];
+
+// Cabin class multipliers applied to base voyage pricing
+var cabinMultipliers = {
+  economy: 1.0,
+  suite: 1.5,
+  apexRoyal: 3.0
+};
+
+// Fixed orbital tax added per booking regardless of size
+var ORBITAL_TAX = 150;
+
 // Testimonial data
 var testimonials = [
   {
