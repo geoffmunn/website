@@ -63,10 +63,50 @@ function observeScroll() {
   }, { passive: true });
 }
 
+// Render testimonial cards from data
+function renderTestimonials() {
+  var track = document.getElementById('carousel-track');
+  var dotsContainer = document.getElementById('carousel-dots');
+  if (!track || !dotsContainer) return;
+
+  testimonials.forEach(function (t, i) {
+    // Build star rating string
+    var stars = '';
+    for (var s = 0; s < t.rating; s++) {
+      stars += '\u2605';
+    }
+
+    // Create slide card
+    var slide = document.createElement('div');
+    slide.className = 'carousel__slide';
+    slide.setAttribute('role', 'tabpanel');
+    slide.setAttribute('aria-label', 'Testimonial ' + (i + 1));
+    slide.innerHTML =
+      '<div class="testimonial-card glass">' +
+        '<div class="testimonial-card__stars" aria-hidden="true">' + stars + '</div>' +
+        '<blockquote class="testimonial-card__text">' + t.text + '</blockquote>' +
+        '<footer class="testimonial-card__author">' +
+          '<span class="testimonial-card__name">' + t.name + '</span>' +
+        '</footer>' +
+      '</div>';
+    track.appendChild(slide);
+
+    // Create dot indicator
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel__dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+    dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    dotsContainer.appendChild(dot);
+  });
+}
+
 // Carousel navigation
 var currentSlide = 0;
 
 function initCarousel() {
+  renderTestimonials();
   var track = document.querySelector('.carousel__track');
   var dots = document.querySelectorAll('.carousel__dot');
   var prevBtn = document.getElementById('carousel-prev');
