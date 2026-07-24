@@ -544,12 +544,40 @@ img {
   gap: var(--space-4x);
 }
 
+/* ===== Counter Count-Up Animation ===== */
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .stats-card__number {
   font-size: var(--fs-2xl);
   font-weight: 800;
   color: var(--neon-cyan);
   line-height: 1;
   min-height: 3rem;
+  opacity: 0;
+}
+
+#metrics.is-counting .stats-card__number {
+  animation: countUp var(--counting-duration) var(--easing-counter) forwards;
+}
+
+#metrics.is-counting .stats-card:nth-child(1) .stats-card__number {
+  animation-delay: 0ms;
+}
+
+#metrics.is-counting .stats-card:nth-child(2) .stats-card__number {
+  animation-delay: 200ms;
+}
+
+#metrics.is-counting .stats-card:nth-child(3) .stats-card__number {
+  animation-delay: 400ms;
 }
 
 .stats-card__label {
