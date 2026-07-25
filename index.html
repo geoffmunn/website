@@ -7,7 +7,64 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- build tasks add the shared nav and this page's sections here -->
+  <main class="calculator" role="application" aria-label="Scientific Calculator">
+    <h1>Scientific Calculator</h1>
+    <p>Trigonometric, logarithmic, and arithmetic operations.</p>
+
+    <!-- Display -->
+    <div class="calc-display" aria-live="polite">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="calc-keys">
+      <!-- Row 1: Scientific functions -->
+      <button class="fn" data-action="sin">sin</button>
+      <button class="fn" data-action="cos">cos</button>
+      <button class="fn" data-action="tan">tan</button>
+      <button class="fn" data-action="log">log</button>
+      <button class="fn" data-action="ln">ln</button>
+
+      <!-- Row 2: More functions -->
+      <button class="fn" data-action="sqrt">√</button>
+      <button class="fn" data-action="pow">xⁿ</button>
+      <button class="fn" data-action="square">x²</button>
+      <button class="fn" data-action="pi">π</button>
+      <button class="fn" data-action="e">e</button>
+
+      <!-- Row 3: Parens, clear, delete -->
+      <button class="fn" data-action="lparen">(</button>
+      <button class="fn" data-action="rparen">)</button>
+      <button class="fn" data-action="percent">%</button>
+      <button class="clr" data-action="clear">AC</button>
+      <button class="clr" data-action="delete">⌫</button>
+
+      <!-- Row 4: 7 8 9 ÷ -->
+      <button data-action="input" data-value="7">7</button>
+      <button data-action="input" data-value="8">8</button>
+      <button data-action="input" data-value="9">9</button>
+      <button class="op" data-action="operator" data-value="/">÷</button>
+
+      <!-- Row 5: 4 5 6 × -->
+      <button data-action="input" data-value="4">4</button>
+      <button data-action="input" data-value="5">5</button>
+      <button data-action="input" data-value="6">6</button>
+      <button class="op" data-action="operator" data-value="*">×</button>
+
+      <!-- Row 6: 1 2 3 − -->
+      <button data-action="input" data-value="1">1</button>
+      <button data-action="input" data-value="2">2</button>
+      <button data-action="input" data-value="3">3</button>
+      <button class="op" data-action="operator" data-value="-">−</button>
+
+      <!-- Row 7: 0 . + = -->
+      <button data-action="input" data-value="0">0</button>
+      <button data-action="input" data-value=".">.</button>
+      <button class="op" data-action="operator" data-value="+">+</button>
+      <button class="eq" data-action="equals">=</button>
+    </div>
+  </main>
   <script src="js/main.js"></script>
 </body>
 </html>

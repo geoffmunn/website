@@ -1,1 +1,267 @@
-/* Global stylesheet — build tasks add design tokens, base styles and component/section rules. */
+/* ==========================================================================
+   AETHERIA — Global Stylesheet
+   ========================================================================== */
+
+/* ── Design Tokens ──────────────────────────────────────────────────────── */
+
+:root {
+  /* Core palette */
+  --space-black: #0B0C10;
+  --neon-cyan: #45A29E;
+  --starlight: #F5F7FA;
+
+  /* Glow accents */
+  --primary-glow: #00f2fe;
+  --secondary-glow: #4facfe;
+
+  /* Surfaces */
+  --bg-dark-core: #0a0b10;
+  --bg-card-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --text-primary: #f5f6fa;
+  --text-muted: #8a8f9d;
+  --font-family-base: 'Segoe UI', system-ui, sans-serif;
+
+  /* Calculator-specific tokens */
+  --calc-bg: #0d0e15;
+  --calc-surface: #141520;
+  --calc-display-bg: rgba(69, 162, 158, 0.08);
+  --calc-btn-fn: #1c1e2e;
+  --calc-btn-fn-hover: #2a2d42;
+  --calc-btn-num: #1f2133;
+  --calc-btn-num-hover: #333656;
+  --calc-btn-op: #e94560;
+  --calc-btn-op-hover: #ff6b81;
+  --calc-btn-eq: var(--neon-cyan);
+  --calc-btn-eq-hover: var(--primary-glow);
+  --calc-btn-clr: #c0392b;
+  --calc-btn-clr-hover: #e74c3c;
+  --calc-radius: 12px;
+  --calc-gap: 10px;
+}
+
+/* ── Global Reset ───────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background: var(--space-black);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   CALCULATOR — Dark Theme Layout
+   ========================================================================== */
+
+/* ── Calculator Shell ──────────────────────────────────────────────────── */
+
+.calculator {
+  width: 100%;
+  max-width: 480px;
+  margin: 2rem auto;
+  background: var(--calc-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(69, 162, 158, 0.06);
+}
+
+/* ── Display / Input Field (fixed height, centered) ────────────────────── */
+
+.calc-display {
+  background: var(--calc-display-bg);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--calc-radius);
+  height: 110px;
+  /* fixed height, content centered horizontally */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.calc-display .expression {
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  width: 100%;
+  word-break: break-all;
+  min-height: 1.4em;
+}
+
+.calc-display .result {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--starlight);
+  text-align: center;
+  width: 100%;
+  word-break: break-all;
+}
+
+/* ── Responsive Button Grid ────────────────────────────────────────────── */
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--calc-gap);
+}
+
+.calc-keys button {
+  border: 1px solid transparent;
+  outline: none;
+  border-radius: var(--calc-radius);
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 14px 4px;
+  color: var(--text-primary);
+  background: var(--calc-btn-num);
+  transition: background 0.2s ease,
+              transform 0.1s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+/* Hover — numeric buttons */
+.calc-keys button:hover {
+  background: var(--calc-btn-num-hover);
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(69, 162, 158, 0.15);
+}
+
+/* Active press feedback */
+.calc-keys button:active {
+  transform: scale(0.97);
+}
+
+/* Focus-visible ring (keyboard accessibility) */
+.calc-keys button:focus-visible {
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.35);
+}
+
+/* ── Function Buttons ──────────────────────────────────────────────────── */
+
+.calc-keys .fn {
+  background: var(--calc-btn-fn);
+  font-size: 0.92rem;
+}
+
+.calc-keys .fn:hover {
+  background: var(--calc-btn-fn-hover);
+  box-shadow: 0 4px 16px rgba(0, 242, 254, 0.1);
+}
+
+/* ── Operator Buttons ──────────────────────────────────────────────────── */
+
+.calc-keys .op {
+  background: var(--calc-btn-op);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.calc-keys .op:hover {
+  background: var(--calc-btn-op-hover);
+  box-shadow: 0 4px 16px rgba(233, 69, 96, 0.3);
+}
+
+/* ── Equals Button (spans 2 columns) ───────────────────────────────────── */
+
+.calc-keys .eq {
+  background: var(--calc-btn-eq);
+  color: var(--space-black);
+  font-weight: 700;
+  font-size: 1.3rem;
+  grid-column: span 2;
+}
+
+.calc-keys .eq:hover {
+  background: var(--calc-btn-eq-hover);
+  box-shadow:
+    0 4px 20px rgba(0, 242, 254, 0.35),
+    0 0 40px rgba(0, 242, 254, 0.1);
+}
+
+/* ── Clear / Delete Buttons ────────────────────────────────────────────── */
+
+.calc-keys .clr {
+  background: var(--calc-btn-clr);
+}
+
+.calc-keys .clr:hover {
+  background: var(--calc-btn-clr-hover);
+  box-shadow: 0 4px 16px rgba(192, 57, 43, 0.3);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 520px) {
+  .calculator {
+    margin: 1rem auto;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .calc-display {
+    height: 96px;
+    padding: 12px 16px;
+  }
+
+  .calc-display .result {
+    font-size: 1.8rem;
+  }
+
+  .calc-keys button {
+    padding: 12px 2px;
+    font-size: 0.95rem;
+  }
+
+  .calc-keys .fn {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .calc-display {
+    height: 84px;
+  }
+
+  .calc-display .result {
+    font-size: 1.5rem;
+  }
+
+  .calc-keys button {
+    padding: 10px 2px;
+    font-size: 0.85rem;
+  }
+
+  .calc-keys .fn {
+    font-size: 0.72rem;
+  }
+
+  .calc-gap,
+  :root {
+    --calc-gap: 6px;
+  }
+}
