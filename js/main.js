@@ -139,7 +139,8 @@ function performOperation(nextOperator) {
   if (accumulator === null) {
     accumulator = inputValue;
   } else if (currentOperator) {
-    displayValue = String(compute(accumulator, inputValue, currentOperator));
+    var result = compute(accumulator, inputValue, currentOperator);
+    displayValue = sanitizeResult(result);
     accumulator = parseFloat(displayValue);
     updateDisplay();
   }
@@ -163,7 +164,12 @@ function performEquals() {
   if (!currentOperator || accumulator === null) return;
 
   var inputValue = parseFloat(displayValue);
-  displayValue = String(compute(accumulator, inputValue, currentOperator));
+  var opSymbol = { add: '+', subtract: '−', multiply: '×', divide: '÷', power: '^' };
+  var opStr = opSymbol[currentOperator] || currentOperator;
+  updateHistory(accumulator + ' ' + opStr + ' ' + inputValue + ' =');
+
+  var result = compute(accumulator, inputValue, currentOperator);
+  displayValue = sanitizeResult(result);
   accumulator = null;
   currentOperator = null;
   waitingForOperand = true;
@@ -184,6 +190,183 @@ function backspace() {
   updateDisplay();
 }
 
+// ── Memory Operations ────────────────────────────────────────────
+function memoryClear() {
+  memory = 0;
+}
+
+function memoryRecall() {
+  displayValue = String(memory);
+  waitingForOperand = true;
+  updateDisplay();
+}
+
+function memoryAdd() {
+  memory += parseFloat(displayValue) || 0;
+}
+
+function memorySubtract() {
+  memory -= parseFloat(displayValue) || 0;
+}
+
+// ── Angle Mode Toggle ────────────────────────────────────────────
+function toggleAngleUnit() {
+  angleUnit = angleUnit === 'deg' ? 'rad' : 'deg';
+  updateAngleIndicator();
+}
+
+// ── History Display ──────────────────────────────────────────────
+function updateHistory(text) {
+  var el = document.getElementById('history');
+  if (el) el.textContent = text;
+}
+
+// ── Clear Entry (partial clear) ──────────────────────────────────
+function clearEntry() {
+  displayValue = '0';
+  updateDisplay();
+}
+
+// ── Toggle Sign (+/-) ───────────────────────────────────────────
+function toggleSign() {
+  var val = parseFloat(displayValue);
+  if (val !== 0) {
+    displayValue = String(-val);
+    updateDisplay();
+  }
+}
+
+// ── Reciprocal (1/x) ────────────────────────────────────────────
+function reciprocal() {
+  var val = parseFloat(displayValue);
+  if (val === 0) {
+    displayValue = 'Error';
+  } else {
+    displayValue = String(parseFloat((1 / val).toPrecision(12)));
+  }
+  waitingForOperand = true;
+  updateDisplay();
+}
+
+// ── Inverse Trig ─────────────────────────────────────────────────
+function performInverseTrig(action) {
+  var inputValue = parseFloat(displayValue);
+  var result;
+
+  switch (action) {
+    case 'asin':
+      if (inputValue < -1 || inputValue > 1) {
+        result = 'Error';
+      } else {
+        result = fromRadians(Math.asin(inputValue));
+      }
+      break;
+    case 'acos':
+      if (inputValue < -1 || inputValue > 1) {
+        result = 'Error';
+      } else {
+        result = fromRadians(Math.acos(inputValue));
+      }
+      break;
+    case 'atan':
+      result = fromRadians(Math.atan(inputValue));
+      break;
+    default:
+      return;
+  }
+
+  if (typeof result === 'number') {
+    result = parseFloat(result.toPrecision(12));
+  }
+  displayValue = String(result);
+  waitingForOperand = true;
+  updateDisplay();
+}
+
+// ── Parentheses Handling ─────────────────────────────────────────
+var parenBuffer = '';
+
+function handleParenOpen() {
+  if (waitingForOperand) {
+    parenBuffer = '(';
+    displayValue = '(';
+    waitingForOperand = false;
+  } else {
+    parenBuffer += '(';
+    displayValue += '(';
+  }
+  updateDisplay();
+}
+
+function handleParenClose() {
+  parenBuffer += ')';
+  displayValue += ')';
+  updateDisplay();
+}
+
+// ── Display Formatting ───────────────────────────────────────────
+function sanitizeResult(value) {
+  if (value === 'Error' || value === 'Infinity' || value === '-Infinity' || isNaN(parseFloat(value))) {
+    return 'Error';
+  }
+  return String(value);
+}
+
+// ── Keyboard Support ─────────────────────────────────────────────
+function handleKeyboard(e) {
+  var key = e.key;
+
+  // Digits
+  if (key >= '0' && key <= '9') {
+    e.preventDefault();
+    inputDigit(key);
+    return;
+  }
+
+  // Decimal
+  if (key === '.') {
+    e.preventDefault();
+    inputDecimal();
+    return;
+  }
+
+  // Operators
+  if (key === '+') { e.preventDefault(); performOperation('add'); return; }
+  if (key === '-') { e.preventDefault(); performOperation('subtract'); return; }
+  if (key === '*') { e.preventDefault(); performOperation('multiply'); return; }
+  if (key === '/') { e.preventDefault(); performOperation('divide'); return; }
+
+  // Equals / Enter
+  if (key === '=' || key === 'Enter') {
+    e.preventDefault();
+    performEquals();
+    return;
+  }
+
+  // Clear
+  if (key === 'Escape') {
+    e.preventDefault();
+    clearAll();
+    return;
+  }
+
+  // Backspace
+  if (key === 'Backspace') {
+    e.preventDefault();
+    backspace();
+    return;
+  }
+
+  // Parentheses
+  if (key === '(') { e.preventDefault(); handleParenOpen(); return; }
+  if (key === ')') { e.preventDefault(); handleParenClose(); return; }
+
+  // Scientific shortcuts
+  if (key === '^') { e.preventDefault(); performScientific('power'); return; }
+  if (key === '!') { e.preventDefault(); performScientific('factorial'); return; }
+  if (key === '%') { e.preventDefault(); performScientific('percent'); return; }
+}
+
 // ── DOM Ready ────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
   /* initialised by build tasks */
@@ -198,8 +381,12 @@ document.addEventListener('DOMContentLoaded', function () {
   updateAngleIndicator();
 
   // Wire button clicks via delegation on the grid
+
   var btnGrid = document.getElementById('btn-grid');
   if (!btnGrid) return;
+
+  // Track whether user has entered anything (for AC/C toggle)
+  var hasInput = false;
 
   btnGrid.addEventListener('click', function (e) {
     var btn = e.target.closest('.btn');
@@ -210,6 +397,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Digit or decimal
     if (value !== null) {
+      hasInput = true;
       if (value === '.') {
         inputDecimal();
       } else {
@@ -230,10 +418,16 @@ document.addEventListener('DOMContentLoaded', function () {
         performEquals();
         break;
       case 'clear':
-        clearAll();
+        if (hasInput) {
+          clearEntry();
+          hasInput = false;
+        } else {
+          clearAll();
+        }
         break;
       case 'backspace':
         backspace();
+        hasInput = false;
         break;
       case 'sin':
       case 'cos':
@@ -248,12 +442,50 @@ document.addEventListener('DOMContentLoaded', function () {
       case 'pi':
       case 'e':
       case 'percent':
-      case 'paren-open':
-      case 'paren-close':
         performScientific(action);
+        break;
+      case 'paren-open':
+        handleParenOpen();
+        break;
+      case 'paren-close':
+        handleParenClose();
+        break;
+      case 'asin':
+      case 'acos':
+      case 'atan':
+        performInverseTrig(action);
+        break;
+      case 'memory-clear':
+        memoryClear();
+        break;
+      case 'memory-recall':
+        memoryRecall();
+        break;
+      case 'memory-add':
+        memoryAdd();
+        break;
+      case 'memory-subtract':
+        memorySubtract();
+        break;
+      case 'toggle-sign':
+        toggleSign();
+        break;
+      case 'reciprocal':
+        reciprocal();
         break;
       default:
         break;
     }
   });
+
+  // Mode toggle button (DEG/RAD)
+  var modeToggle = document.getElementById('mode-toggle');
+  if (modeToggle) {
+    modeToggle.addEventListener('click', function () {
+      toggleAngleUnit();
+    });
+  }
+
+  // Keyboard support
+  document.addEventListener('keydown', handleKeyboard);
 });
