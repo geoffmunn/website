@@ -1,1 +1,233 @@
-/* Global stylesheet — build tasks add design tokens, base styles and component/section rules. */
+/* ===== Design Tokens ===== */
+:root {
+  --clr-bg: #1a1a2e;
+  --clr-body-bg: #0f0f1a;
+  --clr-display-bg: #16213e;
+  --clr-screen-text: #e0e0ff;
+  --clr-history-text: #7a7aaa;
+  --clr-btn-digit: #1f2b4d;
+  --clr-btn-operator: #e67e22;
+  --clr-btn-equals: #27ae60;
+  --clr-btn-func: #3b3b6e;
+  --clr-btn-clear: #c0392b;
+  --clr-btn-hover-digit: #2d3a5e;
+  --clr-btn-hover-operator: #f39c12;
+  --clr-btn-hover-equals: #2ecc71;
+  --clr-btn-hover-func: #4e4e8a;
+  --clr-btn-hover-clear: #e74c3c;
+  --clr-text: #e0e0ff;
+  --clr-focus-ring: #82b1ff;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-body-bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--clr-text);
+  padding: 1rem;
+}
+
+/* ===== Screen Reader Only ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Calculator Shell ===== */
+.calculator {
+  width: 100%;
+  max-width: 420px;
+  background: var(--clr-bg);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ===== Display ===== */
+.display {
+  background: var(--clr-display-bg);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 100px;
+  overflow: hidden;
+}
+
+.history {
+  font-size: 0.875rem;
+  color: var(--clr-history-text);
+  margin-bottom: 0.25rem;
+  min-height: 1.25rem;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+.screen {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  color: var(--clr-screen-text);
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  line-height: 1.2;
+}
+
+/* ===== Mode Toggle ===== */
+.mode-toggle {
+  align-self: flex-end;
+  background: transparent;
+  border: 1px solid var(--clr-btn-func);
+  color: var(--clr-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.mode-toggle:hover,
+.mode-toggle:focus-visible {
+  background: var(--clr-btn-func);
+  border-color: var(--clr-btn-hover-func);
+}
+
+/* ===== Button Grid ===== */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+/* ===== Buttons — Shared ===== */
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  color: var(--clr-text);
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--clr-focus-ring);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== Digit Buttons ===== */
+.btn.digit {
+  background: var(--clr-btn-digit);
+}
+
+.btn.digit:hover {
+  background: var(--clr-btn-hover-digit);
+}
+
+.btn.zero {
+  grid-column: span 2;
+}
+
+/* ===== Operator Buttons ===== */
+.btn.operator {
+  background: var(--clr-btn-operator);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.btn.operator:hover {
+  background: var(--clr-btn-hover-operator);
+}
+
+/* ===== Equals Button ===== */
+.btn.equals {
+  background: var(--clr-btn-equals);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.btn.equals:hover {
+  background: var(--clr-btn-hover-equals);
+}
+
+/* ===== Function Buttons ===== */
+.btn.func {
+  background: var(--clr-btn-func);
+  font-size: 0.85rem;
+}
+
+.btn.func:hover {
+  background: var(--clr-btn-hover-func);
+}
+
+/* ===== Clear / Backspace ===== */
+.btn.clear {
+  background: var(--clr-btn-clear);
+  color: #fff;
+}
+
+.btn.clear:hover {
+  background: var(--clr-btn-hover-clear);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 0.75rem;
+    border-radius: 16px;
+  }
+
+  .btn {
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+  }
+
+  .btn.func {
+    font-size: 0.75rem;
+  }
+
+  .display {
+    min-height: 80px;
+    padding: 0.75rem 1rem;
+  }
+}
