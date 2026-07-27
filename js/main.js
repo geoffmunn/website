@@ -6,6 +6,89 @@ var waitingForOperand = false;
 var memory = 0;
 var angleUnit = 'deg'; // 'deg' or 'rad'
 
+// ── Scientific Operations ────────────────────────────────────────
+function toRadians(angle) {
+  return angleUnit === 'deg' ? angle * (Math.PI / 180) : angle;
+}
+
+function fromRadians(radians) {
+  return angleUnit === 'deg' ? radians * (180 / Math.PI) : radians;
+}
+
+function factorial(n) {
+  if (n < 0 || !Number.isInteger(n)) return 'Error';
+  if (n > 170) return 'Infinity';
+  if (n <= 1) return 1;
+  var result = 1;
+  for (var i = 2; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+
+function performScientific(action) {
+  var inputValue = parseFloat(displayValue);
+  var result;
+
+  switch (action) {
+    case 'sin':
+      result = Math.sin(toRadians(inputValue));
+      break;
+    case 'cos':
+      result = Math.cos(toRadians(inputValue));
+      break;
+    case 'tan':
+      result = Math.tan(toRadians(inputValue));
+      break;
+    case 'log':
+      result = Math.log10(inputValue);
+      break;
+    case 'ln':
+      result = Math.log(inputValue);
+      break;
+    case 'sqrt':
+      result = Math.sqrt(inputValue);
+      break;
+    case 'square':
+      result = inputValue * inputValue;
+      break;
+    case 'cube':
+      result = inputValue * inputValue * inputValue;
+      break;
+    case 'power':
+      // Store base, wait for exponent
+      accumulator = inputValue;
+      currentOperator = 'power';
+      waitingForOperand = true;
+      updateDisplay();
+      return;
+    case 'factorial':
+      result = factorial(inputValue);
+      break;
+    case 'pi':
+      displayValue = String(Math.PI);
+      updateDisplay();
+      return;
+    case 'e':
+      displayValue = String(Math.E);
+      updateDisplay();
+      return;
+    case 'percent':
+      result = inputValue / 100;
+      break;
+    default:
+      return;
+  }
+
+  // Round to avoid floating-point noise
+  if (typeof result === 'number') {
+    result = parseFloat(result.toPrecision(12));
+  }
+  displayValue = String(result);
+  waitingForOperand = true;
+  updateDisplay();
+}
+
 // ── Display Update ───────────────────────────────────────────────
 function updateDisplay() {
   var el = document.getElementById('screen') || document.getElementById('display');
@@ -71,6 +154,7 @@ function compute(a, b, op) {
     case 'subtract':  return a - b;
     case 'multiply':  return a * b;
     case 'divide':    return b !== 0 ? a / b : 'Error';
+    case 'power':     return Math.pow(a, b);
     default:         return b;
   }
 }
@@ -151,8 +235,24 @@ document.addEventListener('DOMContentLoaded', function () {
       case 'backspace':
         backspace();
         break;
+      case 'sin':
+      case 'cos':
+      case 'tan':
+      case 'log':
+      case 'ln':
+      case 'sqrt':
+      case 'square':
+      case 'cube':
+      case 'power':
+      case 'factorial':
+      case 'pi':
+      case 'e':
+      case 'percent':
+      case 'paren-open':
+      case 'paren-close':
+        performScientific(action);
+        break;
       default:
-        // Scientific actions handled in a later task
         break;
     }
   });
