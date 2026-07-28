@@ -14,11 +14,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var flagCount = 0;
 
   // DOM elements
-  var gridEl = document.getElementById('mine-grid');
-  var messageEl = document.getElementById('message');
+  var gridEl = document.getElementById('board');
+  var messageEl = document.getElementById('status-message');
   var timerEl = document.getElementById('timer');
-  var minesLeftEl = document.getElementById('mines-left');
-  var restartBtn = document.getElementById('restart-btn');
+  var minesLeftEl = document.getElementById('mine-count');
+  var faceBtn = document.getElementById('face-btn');
+  var newGameBtn = document.getElementById('new-game-btn');
+  var difficultySelect = document.getElementById('difficulty');
+  var faceEmoji = faceBtn ? faceBtn.querySelector('.face') : null;
+
+  // Timer state
+  var timerInterval = null;
+  var seconds = 0;
+  var gameStarted = false;
 
   // ── Board creation & helpers ───────────────────────────────────────
 
@@ -74,11 +82,55 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // ── Difficulty settings ────────────────────────────────────────────
+
+  function getDifficulty() {
+    return difficultySelect ? difficultySelect.value : 'intermediate';
+  }
+
+  function applyDifficulty() {
+    var diff = getDifficulty();
+    if (diff === 'beginner') {
+      ROWS = 9; COLS = 9; MINES = 10;
+    } else if (diff === 'intermediate') {
+      ROWS = 16; COLS = 16; MINES = 40;
+    } else {
+      ROWS = 16; COLS = 30; MINES = 99;
+    }
+    initGame();
+  }
+
+  // ── Timer ──────────────────────────────────────────────────────────
+
+  function startTimer() {
+    if (gameStarted) return;
+    gameStarted = true;
+    seconds = 0;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(function () {
+      seconds++;
+      if (timerEl) timerEl.textContent = String(seconds).padStart(3, '0');
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    gameStarted = false;
+    seconds = 0;
+    if (timerEl) timerEl.textContent = '000';
+  }
+
   // ── Display / render ──────────────────────────────────────────────
 
   function updateDisplay() {
     if (!gridEl) return;
     gridEl.innerHTML = '';
+    gridEl.style.gridTemplateColumns = 'repeat(' + COLS + ', var(--cell-size))';
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var cell = document.createElement('div');
@@ -91,14 +143,12 @@ document.addEventListener('DOMContentLoaded', function () {
           cell.classList.add('revealed');
           if (data.mine) {
             cell.classList.add('mine');
-            cell.textContent = '💣';
           } else if (data.adjacent > 0) {
             cell.textContent = data.adjacent;
-            cell.classList.add('num-' + data.adjacent);
+            cell.setAttribute('data-number', data.adjacent);
           }
         } else if (data.flagged) {
           cell.classList.add('flagged');
-          cell.textContent = '🚩';
         }
 
         gridEl.appendChild(cell);
@@ -106,11 +156,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Update counters
-    if (minesLeftEl) minesLeftEl.textContent = MINES - flagCount;
+    if (minesLeftEl) minesLeftEl.textContent = String(Math.max(0, MINES - flagCount)).padStart(3, '0');
   }
 
   function setMessage(text) {
-    if (messageEl) messageEl.textContent = text;
+    if (messageEl) {
+      messageEl.textContent = text;
+      messageEl.classList.remove('win', 'lose');
+      if (text === 'You Win!') messageEl.classList.add('win');
+      else if (text === 'Game Over!') messageEl.classList.add('lose');
+    }
   }
 
   // ── Reveal logic ──────────────────────────────────────────────────
@@ -121,6 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (data.revealed || data.flagged) return;
 
     if (firstClick) {
+      startTimer();
       placeMines(r, c);
       firstClick = false;
     }
@@ -129,8 +185,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (data.mine) {
       gameOver = true;
+      stopTimer();
       revealAllMines();
       setMessage('Game Over!');
+      if (faceEmoji) faceEmoji.textContent = '😵';
       updateDisplay();
       return;
     }
@@ -173,19 +231,71 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (unrevealedSafe === 0) {
       gameOver = true;
+      stopTimer();
       setMessage('You Win!');
+      if (faceEmoji) faceEmoji.textContent = '😎';
+      // Auto-flag remaining mines
+      for (var ri = 0; ri < ROWS; ri++) {
+        for (var ci = 0; ci < COLS; ci++) {
+          if (board[ri][ci].mine && !board[ri][ci].flagged) {
+            board[ri][ci].flagged = true;
+            flagCount++;
+          }
+        }
+      }
+      updateDisplay();
     }
+  }
+
+  // ── Input handling ────────────────────────────────────────────────
+
+  // Cell click delegation on the grid
+  if (gridEl) {
+    gridEl.addEventListener('click', function (e) {
+      var cell = e.target.closest('.cell');
+      if (!cell) return;
+      var r = parseInt(cell.dataset.row, 10);
+      var c = parseInt(cell.dataset.col, 10);
+      revealCell(r, c);
+    });
+
+    // Right-click to toggle flag
+    gridEl.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      var cell = e.target.closest('.cell');
+      if (!cell) return;
+      var r = parseInt(cell.dataset.row, 10);
+      var c = parseInt(cell.dataset.col, 10);
+      toggleFlag(r, c);
+    });
+  }
+
+  // Difficulty selector
+  if (difficultySelect) {
+    difficultySelect.addEventListener('change', applyDifficulty);
+  }
+
+  // New Game button
+  if (newGameBtn) {
+    newGameBtn.addEventListener('click', applyDifficulty);
+  }
+
+  // Face button (reset)
+  if (faceBtn) {
+    faceBtn.addEventListener('click', applyDifficulty);
   }
 
   // ── Init ──────────────────────────────────────────────────────────
 
   function initGame() {
+    resetTimer();
     createBoard();
     gameOver = false;
     firstClick = true;
     flagCount = 0;
     updateDisplay();
-    setMessage('Click a cell to start');
+    setMessage('');
+    if (faceEmoji) faceEmoji.textContent = '😊';
   }
 
   initGame();
