@@ -3,11 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Index</title>
+  <title>Minesweeper</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- build tasks add the shared nav and this page's sections here -->
+  <header class="game-header">
+    <h1 class="game-title">Minesweeper</h1>
+    <div class="game-controls">
+      <div class="control-group">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="beginner">Beginner (9×9, 10 mines)</option>
+          <option value="intermediate">Intermediate (16×16, 40 mines)</option>
+          <option value="expert">Expert (30×16, 99 mines)</option>
+        </select>
+      </div>
+      <button id="new-game-btn" aria-label="Start new game">New Game</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-info-bar">
+      <div class="info-item mine-counter" aria-live="polite" aria-label="Mines remaining">
+        <span class="info-label">Mines:</span>
+        <span id="mine-count" class="info-value">010</span>
+      </div>
+      <button id="face-btn" class="face-btn" aria-label="Reset game" title="Click to start a new game">
+        <span class="face">😊</span>
+      </button>
+      <div class="info-item timer" aria-live="polite" aria-label="Elapsed time">
+        <span id="timer" class="info-value">000</span>
+        <span class="info-label">sec</span>
+      </div>
+    </section>
+
+    <section class="board-wrapper">
+      <div id="board" class="board" role="grid" aria-label="Minesweeper board"></div>
+    </section>
+
+    <section class="game-status">
+      <p id="status-message" aria-live="assertive"></p>
+    </section>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <dl>
+        <dt><strong>Left click</strong></dt>
+        <dd>Reveal a cell. If it contains a mine, the game ends.</dd>
+        <dt><strong>Right click</strong></dt>
+        <dd>Flag a cell as a mine. Right-click again to remove the flag.</dd>
+        <dt><strong>Numbers</strong></dt>
+        <dd>Show how many mines are in the surrounding 8 cells.</dd>
+        <dt><strong>Goal</strong></dt>
+        <dd>Reveal all safe cells without hitting a mine.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
   <script src="js/main.js"></script>
 </body>
 </html>
