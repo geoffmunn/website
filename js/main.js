@@ -214,6 +214,29 @@ document.addEventListener('DOMContentLoaded', function () {
     updateDisplay();
   }
 
+  // Chord: click a revealed number cell; if flagged neighbors match the number,
+  // reveal all unflagged neighbors (classic Minesweeper clear operation)
+  function chordCell(r, c) {
+    if (gameOver) return;
+    var data = board[r][c];
+    if (!data.revealed || data.adjacent === 0) return;
+
+    // Count flagged neighbors
+    var flaggedNeighbors = 0;
+    forEachNeighbor(r, c, function (nr, nc) {
+      if (board[nr][nc].flagged) flaggedNeighbors++;
+    });
+
+    // If flags match the number, reveal remaining neighbors
+    if (flaggedNeighbors === data.adjacent) {
+      forEachNeighbor(r, c, function (nr, nc) {
+        if (!board[nr][nc].flagged && !board[nr][nc].revealed) {
+          revealCell(nr, nc);
+        }
+      });
+    }
+  }
+
   function revealAllMines() {
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
@@ -256,7 +279,23 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!cell) return;
       var r = parseInt(cell.dataset.row, 10);
       var c = parseInt(cell.dataset.col, 10);
-      revealCell(r, c);
+      // If clicking an already-revealed number cell, try chord/clear
+      if (board[r] && board[r][c] && board[r][c].revealed) {
+        chordCell(r, c);
+      } else {
+        revealCell(r, c);
+      }
+    });
+
+    // Middle-click also triggers chord
+    gridEl.addEventListener('mousedown', function (e) {
+      if (e.button !== 1) return;
+      e.preventDefault();
+      var cell = e.target.closest('.cell');
+      if (!cell) return;
+      var r = parseInt(cell.dataset.row, 10);
+      var c = parseInt(cell.dataset.col, 10);
+      chordCell(r, c);
     });
 
     // Right-click to toggle flag
