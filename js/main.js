@@ -28,6 +28,11 @@ var COLOUR_CODES = {
 var U1, U2, U3, U4, U5;       // Sound codes
 var UC1, UC2, UC3, UC4, UC5; // Colour codes
 
+// Game state variables
+var UG;      // Government sound/colour pointer (POKE target)
+var UF$;     // Colour string for intro text line 1
+var U5$;     // Colour string for intro text line 3
+
 /**
  * Line 7000: GOSUB 7000 — Set up global variables based on user input
  * Initialises sound and colour codes for the game
@@ -44,6 +49,10 @@ function gosub7000() {
   UC3 = COLOUR_CODES.UC3;
   UC4 = COLOUR_CODES.UC4;
   UC5 = COLOUR_CODES.UC5;
+
+  UG = 0;   // Default government pointer
+  UF$ = '<span style="color:' + COLOUR_CODES.UC2 + '">';  // Green colour tag
+  U5$ = '</span>';  // Close colour tag
 
   return true;
 }
@@ -70,6 +79,17 @@ document.addEventListener('DOMContentLoaded', function () {
       '<p>GOSUB 7000 — Initialising...</p>' +
       '<p>Sound codes: U1=' + U1 + ' U2=' + U2 + ' U3=' + U3 + ' U4=' + U4 + ' U5=' + U5 + '</p>' +
       '<p>Colour codes loaded.</p>';
+
+    // --- Line 39: POKE UG, U1 ---
+    UG = U1;
+
+    // --- Lines 40-42: Game start intro text ---
+    var introHTML = '';
+    introHTML += '<p>' + UF$ + 'AT THE START OF HE GAME, WILL ANY OF </p>';
+    introHTML += '<p>THE FOLLOWING BUILDINGS JOIN THE REBELS?</p>';
+    introHTML += '<p>' + U5$ + '&nbsp;&nbsp;&nbsp;&nbsp;(MAKE A NOTE OF THE LIKELY TARGETS!)</p>';
+
+    output.innerHTML += introHTML;
 
     // Show government types and moods
     var govSection = document.getElementById('govMoods');
