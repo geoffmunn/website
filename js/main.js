@@ -268,6 +268,32 @@ function activateBuilding(Y, X, J, state) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Difficulty / Government Stability selector
+  var diffForm = document.getElementById('difficultyForm');
+  if (diffForm) {
+    diffForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var selected = diffForm.querySelector('input[name="difficulty"]:checked');
+      if (!selected) return;
+
+      var level = parseInt(selected.value, 10);
+      var labels = [
+        '',
+        'Very Weak and About to Fall',
+        'Weak and Unpopular',
+        'Reasonably Secure',
+        'Stable and Strong',
+        'Very Secure and Highly Popular'
+      ];
+
+      var resultDiv = document.getElementById('difficultyResult');
+      resultDiv.hidden = false;
+      resultDiv.innerHTML =
+        '<p><strong>Government stability set to: </strong>' + labels[level] + '</p>' +
+        '<p>Stability level ' + level + '/5 — analysis ready.</p>';
+    });
+  }
+
   // Line 10: GOSUB 7000
   gosub7000();
 
