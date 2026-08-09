@@ -50,6 +50,64 @@
       </table>
     </section>
 
+    <section id="decisionGrid" aria-live="polite" hidden>
+      <h2>Building Decision Grid</h2>
+      <p class="grid-intro">Each building evaluates its surroundings and votes on alignment.</p>
+
+      <div class="decision-matrix">
+        <!-- Neutral Outcome -->
+        <article class="building-card card--neutral" data-outcome="neutral">
+          <div class="card__icon" aria-hidden="true">⚖️</div>
+          <h3 class="card__title">Neutral</h3>
+          <p class="card__message">
+The building wishes to remain neutral for the moment.</p>
+          <div class="card__impact">
+            <span class="impact-label">Government Score</span>
+            <span class="impact-value impact--negative">−S(J)</span>
+          </div>
+          <div class="card__impact">
+            <span class="impact-label">Govt Popularity</span>
+            <span class="impact-value impact--negative">−0.15</span>
+          </div>
+          <div class="card__detail" aria-live="off"></div>
+        </article>
+
+        <!-- Rebel Join Outcome -->
+        <article class="building-card card--rebel" data-outcome="rebel">
+          <div class="card__icon" aria-hidden="true">✊</div>
+          <h3 class="card__title">Join the Rebels</h3>
+          <p class="card__message">
+The building votes to join the rebel cause!</p>
+          <div class="card__impact">
+            <span class="impact-label">Player Score</span>
+            <span class="impact-value impact--positive">+S(J)</span>
+          </div>
+          <div class="card__impact">
+            <span class="impact-label">Rebel Popularity</span>
+            <span class="impact-value impact--positive">+0.125</span>
+          </div>
+          <div class="card__detail" aria-live="off"></div>
+        </article>
+
+        <!-- Government Support Outcome -->
+        <article class="building-card card--government" data-outcome="government">
+          <div class="card__icon" aria-hidden="true">🏛️</div>
+          <h3 class="card__title">Side with Government</h3>
+          <p class="card__message">
+The building sides with the government forces.</p>
+          <div class="card__impact">
+            <span class="impact-label">Government Score</span>
+            <span class="impact-value impact--positive">+S(J)</span>
+          </div>
+          <div class="card__impact">
+            <span class="impact-label">Govt Popularity</span>
+            <span class="impact-value impact--positive">+0.125</span>
+          </div>
+          <div class="card__detail" aria-live="off"></div>
+        </article>
+      </div>
+    </section>
+
     <footer>
       <p>Line 10: <code>GOSUB 7000</code> — Initialise global variables</p>
     </footer>
