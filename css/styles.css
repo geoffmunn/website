@@ -107,6 +107,93 @@ dl#govList dd {
   color: var(--colour-muted);
 }
 
+/* Rebel Alliance Assessment Table */
+#rebelAssessment p {
+  font-family: var(--font-mono);
+}
+
+.assessment-intro {
+  color: #00ff00;
+}
+
+.assessment-hint {
+  color: var(--colour-muted);
+  margin-bottom: 1rem;
+}
+
+#buildingTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+#buildingTable thead th {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 2px solid var(--colour-accent);
+  color: var(--colour-accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#buildingTable tbody td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+#buildingTable tbody tr:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+.alignment-indicator {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.alignment-green {
+  background: #00ff00;
+  box-shadow: 0 0 6px rgba(0,255,0,0.5);
+}
+
+.alignment-red {
+  background: #ff0000;
+  box-shadow: 0 0 6px rgba(255,0,0,0.5);
+}
+
+.alignment-neutral {
+  background: #aaaaaa;
+  box-shadow: 0 0 6px rgba(170,170,170,0.4);
+}
+
+.building-name {
+  font-weight: 600;
+}
+
+.mood-will-not {
+  color: #ff4444;
+}
+
+.mood-probably-wont {
+  color: #ff8866;
+}
+
+.mood-might {
+  color: #dddd44;
+}
+
+.mood-probably-will {
+  color: #88dd66;
+}
+
+.mood-will {
+  color: #00ff00;
+}
+
 footer {
   text-align: center;
   margin-top: 2rem;

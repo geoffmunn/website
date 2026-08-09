@@ -108,6 +108,62 @@ for (var _r2 = 0; _r2 < 8; _r2++) {
   }
 }
 
+/**
+ * Lines 44-58: Rebel Alliance Assessment
+ *
+ * For each building, calculate alignment score B using:
+ *   B(J) = 3 - ABS(L(J) - G1) + ABS(L(J) - P1) + G(J)
+ *   B    = INT(B(J) + G2 - P2), clamped to [1..5]
+ *
+ * D$ (visual indicator colour):
+ *   Green  (U3$) — default, moderate alignment
+ *   Red    (UM$) — B <= 1, strongly pro-rebel
+ *   Neutral (UN$) — B >= 5, strongly pro-government
+ *
+ * Display: LEFT$(name, 1) + RIGHT$(name, LEN-1) + WF$(B)
+ */
+function renderRebelAssessment(G1, P1, G2, P2) {
+  var section = document.getElementById('rebelAssessment');
+  var tbody = document.querySelector('#buildingTable tbody');
+  if (!section || !tbody) return;
+
+  section.hidden = false;
+  tbody.innerHTML = '';
+
+  for (var i = 0; i < BUILDINGS.length; i++) {
+    var bldg = BUILDINGS[i];
+
+    // Line 50: B(J) = 3 - ABS(L(J)-G1) + ABS(L(J)-P1) + G(J)
+    var score = 3 - Math.abs(bldg.L - G1) + Math.abs(bldg.L - P1) + bldg.G;
+
+    // Line 52: B = INT(B(J) + G2 - P2), clamped
+    var B = Math.floor(score + G2 - P2);
+    var alignmentClass = 'alignment-green'; // Default U3$ = green
+
+    if (B >= 5) {
+      B = 5;
+      alignmentClass = 'alignment-neutral'; // UN$ = government colour
+    }
+    if (B <= 1) {
+      B = 1;
+      alignmentClass = 'alignment-red'; // UM$ = rebel colour
+    }
+
+    // Line 55-57: LEFT$(name,1) + RIGHT$(name,LEN-1) + WF$(B)
+    var firstLetter = bldg.name.charAt(0);
+    var restName = bldg.name.substring(1);
+    var moodText = WF$[B] || '';
+    var moodClass = 'mood-' + moodText.toLowerCase().replace(/\s+/g, '-').replace(/'/g, '');
+
+    var row = document.createElement('tr');
+    row.innerHTML =
+      '<td><span class="alignment-indicator ' + alignmentClass + '"></span></td>' +
+      '<td class="building-name">' + firstLetter + restName + '</td>' +
+      '<td class="' + moodClass + '">' + moodText + '</td>';
+    tbody.appendChild(row);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   // Line 10: GOSUB 7000
   gosub7000();
@@ -148,5 +204,15 @@ document.addEventListener('DOMContentLoaded', function () {
       html += '<dd>' + WF$[j] + '</dd>';
     }
     govList.innerHTML = html;
+
+    // --- Lines 44-58: Rebel Alliance Assessment ---
+    // G1 = Government type, P1 = Player type, G2 = Gov popularity, P2 = Player popularity
+    // Using default mid-point values since setup questions (GOSUB 6000) not yet implemented
+    var G1 = 3; // Liberal government
+    var P1 = 1; // Communist/rebel player
+    var G2 = 3; // Mid-range government popularity
+    var P2 = 3; // Mid-range player popularity
+
+    renderRebelAssessment(G1, P1, G2, P2);
   });
 });
