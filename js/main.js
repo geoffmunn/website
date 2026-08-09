@@ -62,6 +62,52 @@ var W$ = ['', 'COMMUNIST', 'SOCIALIST', 'LIBERAL', 'RIGHTWING', 'FASCIST'];
 // Mood descriptors (lines 15-18)
 var WF$ = ['', 'WILL', 'PROBABLY WILL', 'MIGHT', "PROBABLY WON'T", 'WILL NOT'];
 
+/**
+ * Buildings data (lines 61-75): name, L value, G multiplier, S factor.
+ * Used by the rebellion-likelihood loop (lines 44-58).
+ */
+var BUILDINGS = [
+  {name: 'GOVERNMENT BUILDING', L: 3, G: 2, S: 3},
+  {name: 'RADIO STATION',        L: 3, G: 0, S: 3},
+  {name: 'NEWSPAPER OFFICE',     L: 3, G: 0, S: 2},
+  {name: 'POLICE STATION',       L: 4, G: 2, S: 5},
+  {name: 'MILITARY HQ',          L: 5, G: 1, S: 8},
+  {name: 'TRADES UNION',         L: 1, G: 0, S: 5},
+  {name: 'XERXES PALACE',        L: 3, G: 6, S: 9},
+  {name: 'UNIVERSITY',           L: 1, G:-2, S: 4},
+  {name: 'AIRPORT',              L: 4, G: 1, S: 3},
+  {name: 'HOSPITAL',             L: 3, G: 0, S: 2},
+  {name: 'BANK',                 L: 3, G: 3, S: 1},
+  {name: 'SHOPPING CENTRE',      L: 4, G: 2, S: 1},
+  {name: 'CATHEDRAL',            L: 3, G:-1, S: 2},
+  {name: 'FACTORY',              L: 2, G: 1, S: 3},
+  {name: 'JAIL',                 L: 3, G:-2, S: 1}
+];
+
+/**
+ * M5 — map squares array (line 35): 8 rows × 12 columns.
+ * Values: +1 = government square, -1 = rebel square, 0 = neutral.
+ */
+var M5 = [];
+for (var _r = 0; _r < 8; _r++) {
+  M5[_r] = [];
+  for (var _c = 0; _c < 12; _c++) {
+    M5[_r][_c] = 0;
+  }
+}
+
+/**
+ * B5 — building subscript array (line 35): 8 rows × 12 columns.
+ * Each cell holds the index (1-15) of the building placed on that square.
+ */
+var B5 = [];
+for (var _r2 = 0; _r2 < 8; _r2++) {
+  B5[_r2] = [];
+  for (var _c2 = 0; _c2 < 12; _c2++) {
+    B5[_r2][_c2] = 0;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   // Line 10: GOSUB 7000
   gosub7000();
