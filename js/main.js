@@ -1,6 +1,29 @@
 // 'TAKEOVER'....WALWYN
 // set up sound and colour codes. Anything starting with U is a sound or colour
 
+/**
+ * Sound effect constants — keys prefixed with 'U' map to audio URLs.
+ * Used throughout the game for all sound playback.
+ */
+var SOUND_EFFECTS = {
+  U1: 'assets/sounds/beep.wav',
+  U2: 'assets/sounds/buzz.wav',
+  U3: 'assets/sounds/chime.wav',
+  U4: 'assets/sounds/click.wav',
+  U5: 'assets/sounds/tone.wav'
+};
+
+/**
+ * Colour code constants — keys prefixed with 'UC' map to hex colour values.
+ */
+var COLOUR_CODES = {
+  UC1: '#ff0000', // Red
+  UC2: '#00ff00', // Green
+  UC3: '#0000ff', // Blue
+  UC4: '#ffff00', // Yellow
+  UC5: '#ff00ff'  // Magenta
+};
+
 // Global variables for sound and colour codes
 var U1, U2, U3, U4, U5;       // Sound codes
 var UC1, UC2, UC3, UC4, UC5; // Colour codes
@@ -10,17 +33,17 @@ var UC1, UC2, UC3, UC4, UC5; // Colour codes
  * Initialises sound and colour codes for the game
  */
 function gosub7000() {
-  U1 = 'beep';
-  U2 = 'buzz';
-  U3 = 'chime';
-  U4 = 'click';
-  U5 = 'tone';
+  U1 = SOUND_EFFECTS.U1;
+  U2 = SOUND_EFFECTS.U2;
+  U3 = SOUND_EFFECTS.U3;
+  U4 = SOUND_EFFECTS.U4;
+  U5 = SOUND_EFFECTS.U5;
 
-  UC1 = '#ff0000'; // Red
-  UC2 = '#00ff00'; // Green
-  UC3 = '#0000ff'; // Blue
-  UC4 = '#ffff00'; // Yellow
-  UC5 = '#ff00ff'; // Magenta
+  UC1 = COLOUR_CODES.UC1;
+  UC2 = COLOUR_CODES.UC2;
+  UC3 = COLOUR_CODES.UC3;
+  UC4 = COLOUR_CODES.UC4;
+  UC5 = COLOUR_CODES.UC5;
 
   return true;
 }
