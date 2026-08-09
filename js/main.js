@@ -1,4 +1,63 @@
-// Site script (classic, non-module) — build tasks add shared behaviour and page logic.
+// 'TAKEOVER'....WALWYN
+// set up sound and colour codes. Anything starting with U is a sound or colour
+
+// Global variables for sound and colour codes
+var U1, U2, U3, U4, U5;       // Sound codes
+var UC1, UC2, UC3, UC4, UC5; // Colour codes
+
+/**
+ * Line 7000: GOSUB 7000 — Set up global variables based on user input
+ * Initialises sound and colour codes for the game
+ */
+function gosub7000() {
+  U1 = 'beep';
+  U2 = 'buzz';
+  U3 = 'chime';
+  U4 = 'click';
+  U5 = 'tone';
+
+  UC1 = '#ff0000'; // Red
+  UC2 = '#00ff00'; // Green
+  UC3 = '#0000ff'; // Blue
+  UC4 = '#ffff00'; // Yellow
+  UC5 = '#ff00ff'; // Magenta
+
+  return true;
+}
+
+// Government types (line 13-14)
+var W$ = ['', 'COMMUNIST', 'SOCIALIST', 'LIBERAL', 'RIGHTWING', 'FASCIST'];
+// Mood descriptors (lines 15-18)
+var WF$ = ['', 'WILL', 'PROBABLY WILL', 'MIGHT', "PROBABLY WON'T", 'WILL NOT'];
+
 document.addEventListener('DOMContentLoaded', function () {
-  /* initialised by build tasks */
+  // Line 10: GOSUB 7000
+  gosub7000();
+
+  var startBtn = document.getElementById('startGame');
+  if (!startBtn) return;
+
+  startBtn.addEventListener('click', function () {
+    // Show initialisation status
+    var statusSection = document.getElementById('status');
+    var output = document.getElementById('output');
+    statusSection.hidden = false;
+
+    output.innerHTML =
+      '<p>GOSUB 7000 — Initialising...</p>' +
+      '<p>Sound codes: U1=' + U1 + ' U2=' + U2 + ' U3=' + U3 + ' U4=' + U4 + ' U5=' + U5 + '</p>' +
+      '<p>Colour codes loaded.</p>';
+
+    // Show government types and moods
+    var govSection = document.getElementById('govMoods');
+    var govList = document.getElementById('govList');
+    govSection.hidden = false;
+
+    var html = '';
+    for (var j = 1; j <= 5; j++) {
+      html += '<dt>' + W$[j] + '</dt>';
+      html += '<dd>' + WF$[j] + '</dd>';
+    }
+    govList.innerHTML = html;
+  });
 });
