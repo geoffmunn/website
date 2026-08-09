@@ -164,6 +164,109 @@ function renderRebelAssessment(G1, P1, G2, P2) {
   }
 }
 
+/**
+ * Random Activation Logic & Outcome Rendering (lines 443-495)
+ *
+ * Calculates the sum of surrounding M5 square values around a building at (Y,X),
+ * generates a random threshold K, compares B against K, and renders the outcome
+ * ('WISH TO BE NEUTRAL', 'VOTES TO JOIN THE REBELS!', 'SIDE WITH GOVT')
+ * while updating internal score trackers P2/P3/G2/G3.
+ */
+function activateBuilding(Y, X, J, state) {
+  // Ensure state defaults exist
+  if (!state) state = {P2: 0, P3: 0, G2: 0, G3: 0};
+
+  // Lines 443-444: Sum the 8 surrounding M5 squares
+  var B = 0;
+  var neighbors = [
+    [Y - 1, X],     // north
+    [Y + 1, X],     // south
+    [Y, X + 1],     // east
+    [Y, X - 1],     // west
+    [Y - 1, X - 1], // northwest
+    [Y + 1, X + 1], // southeast
+    [Y - 1, X + 1], // northeast
+    [Y + 1, X - 1]  // southwest
+  ];
+  for (var i = 0; i < neighbors.length; i++) {
+    var ny = neighbors[i][0];
+    var nx = neighbors[i][1];
+    // Clamp to map bounds
+    if (ny >= 0 && ny < 8 && nx >= 0 && nx < 12) {
+      B += M5[ny][nx];
+    }
+  }
+
+  // Line 448: B = INT(B(J) + B/2 + G2 - P2), clamped to [1..5]
+  // B(J) is the building's base score from BUILDINGS[J].S (the S factor)
+  var buildingIndex = J || 0;
+  var bldgScore = BUILDINGS[buildingIndex] ? BUILDINGS[buildingIndex].S : 0;
+  B = Math.floor(bldgScore + B / 2 + state.G2 - state.P2);
+  if (B < 1) B = 1;
+  if (B > 5) B = 5;
+
+  // Line 473: Generate random K between 2 and 4
+  var K = Math.floor(Math.random() * 3) + 2;
+
+  var outcomeText = '';
+  var outcomeClass = '';
+  var buildingName = BUILDINGS[buildingIndex] ? BUILDINGS[buildingIndex].name : 'UNKNOWN';
+
+  // Check current M5 value at (Y,X) — already on your side?
+  if (M5[Y][X] >= 0) {
+    outcomeText = WF$[B] + ' JOIN THE REBELS.';
+    outcomeClass = 'outcome-rebel';
+  } else {
+    // Lines 474-495: Compare B against K
+    if (B < K) {
+      // Line 480-486: Building votes to join the rebels
+      outcomeText = buildingName + ' VOTES TO JOIN THE REBELS!';
+      outcomeClass = 'outcome-rebel';
+      state.P3 = state.P3 + BUILDINGS[buildingIndex].S;
+      if (M5[Y][X] > 0) {
+        state.G3 = state.G3 - BUILDINGS[buildingIndex].S;
+      }
+      M5[Y][X] = -1; // Set grid value to -1 (rebel)
+      state.P2 = state.P2 + 0.125;
+      state.G2 = state.G2 - 0.125;
+    } else if (B > K) {
+      // Line 490-496: Building sides with government
+      outcomeText = buildingName + ' SIDES WITH THE GOVERNMENT FORCES.';
+      outcomeClass = 'outcome-government';
+      state.G3 = state.G3 + BUILDINGS[buildingIndex].S;
+      if (M5[Y][X] < 0) {
+        state.P3 = state.P3 - BUILDINGS[buildingIndex].S;
+      }
+      M5[Y][X] = 1; // Set grid value to 1 (government)
+      state.G2 = state.G2 + 0.125;
+      state.P2 = state.P2 - 0.125;
+    } else {
+      // Lines 476-479: Building wishes to be neutral
+      outcomeText = buildingName + ' WISHES TO BE NEUTRAL FOR THE MOMENT.';
+      outcomeClass = 'outcome-neutral';
+      if (M5[Y][X] > 0) {
+        state.G3 = state.G3 - BUILDINGS[buildingIndex].S;
+        state.G2 = state.G2 - 0.15;
+      }
+      M5[Y][X] = 0; // Set grid value to 0 (neutral)
+    }
+  }
+
+  // Render outcome to DOM
+  var activationDiv = document.getElementById('activationOutcome');
+  if (activationDiv) {
+    activationDiv.className = 'activation-outcome ' + outcomeClass;
+    activationDiv.innerHTML = '<p>' + outcomeText + '</p>' +
+      '<p><strong>State:</strong> P2=' + state.P2.toFixed(3) +
+      ' P3=' + state.P3 + ' G2=' + state.G2.toFixed(3) +
+      ' G3=' + state.G3 + '</p>' +
+      '<p><strong>Grid[' + Y + ',' + X + '] = ' + M5[Y][X] +
+      ' | B = ' + B + ' | K = ' + K + '</strong></p>';
+  }
+
+  return state;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   // Line 10: GOSUB 7000
   gosub7000();
